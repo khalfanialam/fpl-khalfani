@@ -139,9 +139,9 @@ footer p{margin:8px 0 0}
 </header>
 
 <section class="stats" aria-label="Angka utama">
- <div class="stat"><div class="big p">Top 6%</div><p>Overall rank dunia, 2025/26</p></div>
- <div class="stat"><div class="big">2.218</div><p>Total poin musim debut</p></div>
- <div class="stat"><div class="big">58,4</div><p>Rata-rata poin per GW (2.218 ÷ 38)</p></div>
+ <div class="stat"><div class="big p">Top 6%</div><p id="r25l">Overall rank dunia, 2025/26</p></div>
+ <div class="stat"><div class="big" id="p25">2.218</div><p>Total poin musim debut 2025/26</p></div>
+ <div class="stat"><div class="big" id="a25">58,4</div><p id="a25l">Rata-rata poin per GW (2.218 ÷ 38)</p></div>
  <div class="stat"><div class="big" id="nowRank">Musim 2</div><p id="nowRankL">2026/27, sedang berjalan</p></div>
 </section>
 
@@ -224,6 +224,7 @@ fetch('/api/fpl').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
  const mx=Math.max(...g.map(x=>x.pts),1),chip={};(d.chips||[]).forEach(c=>chip[c.gw]=CH[c.name]||c.name);
  document.getElementById('gwc').innerHTML=g.map(x=>`<div class="gb${x===best?' best':''}" title="GW${esc(x.gw)}: ${esc(x.pts)} poin${x.rank?', rank '+nf(x.rank):''}">${chip[x.gw]?`<span class="c">${esc(chip[x.gw])}</span>`:''}<b>${esc(x.pts)}</b><i style="height:${(x.pts/mx*82).toFixed(1)}%"></i></div>`).join('');
  document.getElementById('gwc').insertAdjacentHTML('afterend',`<div class="gwx">${g.map(x=>`<span>${esc(x.gw)}</span>`).join('')}</div>`);
+ story(d);
  document.getElementById('src').textContent='Sumber: API resmi Fantasy Premier League, ID 517434. Label di atas batang menandai chip yang dimainkan.';
 }).catch(()=>{document.getElementById('liveL').textContent='Data live belum bisa dimuat saat ini. Lihat profil lengkap di situs FPL.';document.getElementById('lstats').remove();document.getElementById('gwc').remove();});
 
@@ -235,21 +236,35 @@ const xw=document.createElement('script');xw.src='https://platform.twitter.com/w
 
 const SHIRT='M7 0L3 2.2L0 7.5L4 9.5L5.2 7.8V22H18.8V7.8L20 9.5L24 7.5L21 2.2L17 0Q12 4.2 7 0Z';
 
-const tl=[
- {s:'2025/26',w:'Musim debut',h:'Langsung masuk Top 6% dunia',p:'Musim pertama di FPL, ditutup dengan 2.218 poin dan overall rank di Top 6% dunia. Bukti bahwa insting sudah jalan sejak awal.',t:[['Top 6% dunia',1],['2.218 poin',0],['38 GW',0]]},
- {s:'GW2',w:'2026/27',h:'Bruno Fernandes meledak',p:'Gameweek terbaik musim ini sejauh ini. Bruno tampil gila dan poin tim melonjak.',t:[['GW terbaik musim ini',1],['Bruno Fernandes',0]]},
- {s:'GW7',w:'2026/27',h:'Triple Captain untuk Haaland',p:'Chip Triple Captain dimainkan di GW7, dengan ban kapten tiga kali lipat di lengan Haaland.',t:[['Chip TC',1],['Erling Haaland',0]]},
- {s:'Kini',w:'2026/27, berjalan',h:'Musim kedua, target lebih tinggi',p:'Haaland jadi andalan, dan persaingan di mini league Kota Bogor terus memanas.',t:[['@FPLBogor',0]]}
-];
-document.getElementById('tl').innerHTML=tl.map(r=>`<div class="row"><div><div class="big">${r.s}</div><p class="when">${r.w}</p></div><div><h3>${r.h}</h3><p>${r.p}</p><div class="tags">${r.t.map(([x,p])=>`<span class="tag${p?' p':''}">${x}</span>`).join('')}</div></div></div>`).join('');
-
 const shirt=(n,fill,ink,band)=>`<svg viewBox="-2 -2 28 26" aria-hidden="true"><path d="${SHIRT}" fill="${fill}" stroke="${ink}" stroke-width=".6"/>${band?`<rect x="19.2" y="10" width="4" height="3" rx=".6" fill="#ff2e7e" transform="rotate(-24 21 11)"/>`:''}<text x="12" y="17.5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="10" fill="${ink}">${n}</text></svg>`;
-const mom=[
- {n:8,f:'#ff2e7e',i:'#fff',k:'GW terbaik musim ini',h:'GW2, Bruno meledak',p:'Gameweek dengan poin tertinggi musim 2026/27 sejauh ini, berkat Bruno Fernandes.'},
- {n:9,f:'#f6fbf4',i:'#0b1f14',b:1,k:'Chip Triple Captain',h:'GW7, TC Haaland',p:'Keputusan berani: Triple Captain dipercayakan pada mesin gol Manchester City.'},
- {n:9,f:'#11703f',i:'#fff',k:'Pemain andalan',h:'Erling Haaland',p:'Pilar tim Digigit dan diCUNHA untuk saat ini, nama pertama di daftar skuad.'}
-];
-document.getElementById('mom').innerHTML=mom.map(m=>`<article class="card">${shirt(m.n,m.f,m.i,m.b)}<p class="k">${m.k}</p><h3>${m.h}</h3><p>${m.p}</p></article>`).join('');
+const story=d=>{
+ const g=d&&d.gws||[],gw=n=>g.find(x=>x.gw===n),last=g[g.length-1];
+ const best=g.length?g.reduce((x,y)=>y.pts>x.pts?y:x):null;
+ const past=(d&&d.past||[]).find(x=>x.season==='2025/26');
+ const p25=past?past.pts:2218,r25=past&&past.rank;
+ document.getElementById('p25').textContent=nf(p25);
+ document.getElementById('a25').textContent=(p25/38).toFixed(1).replace('.',',');
+ document.getElementById('a25l').textContent='Rata-rata poin per GW ('+nf(p25)+' ÷ 38)';
+ if(r25)document.getElementById('r25l').textContent='Overall rank dunia 2025/26, peringkat '+nf(r25);
+ const g2=gw(2),b2=!best||best.gw===2;
+ const tc=(d&&d.chips||[]).find(c=>c.name==='3xc'),tg=tc?tc.gw:7,gt=gw(tg);
+ const p2=g2?`Bruno tampil gila dan tim mencetak ${g2.pts} poin di GW2. `+(b2?'Sampai sekarang masih jadi gameweek terbaik musim ini.':`Rekor musim ini kini dipegang GW${best.gw} dengan ${best.pts} poin.`):'Gameweek terbaik musim ini sejauh ini. Bruno tampil gila dan poin tim melonjak.';
+ const pt=`Chip Triple Captain dimainkan di GW${tg}, dengan ban kapten tiga kali lipat di lengan Haaland.`+(gt?` Hasilnya ${gt.pts} poin di gameweek itu.`:'');
+ const tl=[
+  {s:'2025/26',w:'Musim debut',h:'Langsung masuk Top 6% dunia',p:`Musim pertama di FPL, ditutup dengan ${nf(p25)} poin dan overall rank di Top 6% dunia. Bukti bahwa insting sudah jalan sejak awal.`,t:[['Top 6% dunia',1],[nf(p25)+' poin',0]].concat(r25?[['Rank '+nf(r25),0]]:[['38 GW',0]])},
+  {s:'GW2',w:'2026/27',h:'Bruno Fernandes meledak',p:p2,t:[[b2?'GW terbaik musim ini':(g2.pts+' poin'),1],['Bruno Fernandes',0]]},
+  {s:'GW'+tg,w:'2026/27',h:'Triple Captain untuk Haaland',p:pt,t:[['Chip TC',1],['Erling Haaland',0]].concat(gt?[[gt.pts+' poin',0]]:[])},
+  {s:'Kini',w:last?'GW'+last.gw+', 2026/27':'2026/27, berjalan',h:'Musim kedua, target lebih tinggi',p:last?`Saat ini di overall rank ${nf(d.overallRank)} dengan ${nf(d.overallPoints)} poin. Haaland jadi andalan, dan persaingan di mini league Kota Bogor terus memanas.`:'Haaland jadi andalan, dan persaingan di mini league Kota Bogor terus memanas.',t:[['@FPLBogor',0]].concat(last?[['Rank '+nf(d.overallRank),1]]:[])}
+ ];
+ document.getElementById('tl').innerHTML=tl.map(r=>`<div class="row"><div><div class="big">${esc(r.s)}</div><p class="when">${esc(r.w)}</p></div><div><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p><div class="tags">${r.t.map(([x,q])=>`<span class="tag${q?' p':''}">${esc(x)}</span>`).join('')}</div></div></div>`).join('');
+ const mom=[
+  {n:8,f:'#ff2e7e',i:'#fff',k:b2?'GW terbaik musim ini':'Momen Bruno',h:g2?`GW2, ${g2.pts} poin`:'GW2, Bruno meledak',p:g2?(b2?'Poin tertinggi musim 2026/27 sejauh ini, berkat Bruno Fernandes.':`Ledakan Bruno di awal musim. Rekor kini GW${best.gw} (${best.pts} poin).`):'Gameweek dengan poin tertinggi musim 2026/27 sejauh ini, berkat Bruno Fernandes.'},
+  {n:9,f:'#f6fbf4',i:'#0b1f14',b:1,k:'Chip Triple Captain',h:`GW${tg}, TC Haaland`+(gt?`, ${gt.pts} poin`:''),p:'Keputusan berani: Triple Captain dipercayakan pada mesin gol Manchester City.'},
+  {n:9,f:'#11703f',i:'#fff',k:'Pemain andalan',h:'Erling Haaland',p:'Pilar tim Digigit dan diCUNHA untuk saat ini, nama pertama di daftar skuad.'}
+ ];
+ document.getElementById('mom').innerHTML=mom.map(m=>`<article class="card">${shirt(m.n,m.f,m.i,m.b)}<p class="k">${esc(m.k)}</p><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p></article>`).join('');
+};
+story(null);
 
 const s=document.getElementById('pitch');
 const draw=()=>{
