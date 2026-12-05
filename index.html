@@ -86,6 +86,12 @@ h2{font-size:clamp(34px,4.5vw,50px);margin-bottom:8px}
 .card .k{font-size:15px;color:var(--mute);margin:0}
 .card h3{font-size:30px}
 .card p{margin:0;font-size:16px}
+.xg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 48px;align-items:start}
+.btn.xb{background:var(--ink);color:var(--bg)}
+.posts{display:grid;gap:16px}
+.posts .twitter-tweet{margin:0!important}
+.pf{display:block;background:var(--card);border-radius:14px;padding:20px;text-decoration:none;box-shadow:0 1px 0 var(--line)}
+@media(max-width:800px){.xg{grid-template-columns:minmax(0,1fr)}}
 .league{background:var(--pink);color:#fff}
 .league .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:center}
 .league h2{font-size:clamp(40px,6vw,72px)}
@@ -114,6 +120,7 @@ footer p{margin:8px 0 0}
     <li><a href="#live">Musim ini</a></li>
     <li><a href="#perjalanan">Perjalanan</a></li>
     <li><a href="#momen">Momen</a></li>
+    <li><a href="#konten">Konten X</a></li>
     <li><a href="#liga">Liga</a></li>
     <li><a href="https://fantasy.premierleague.com/entry/517434/history">Profil FPL</a></li>
    </ul>
@@ -164,6 +171,17 @@ footer p{margin:8px 0 0}
  </div>
 </section>
 
+<section class="band" id="konten" style="padding-top:0">
+ <div class="wrap xg">
+  <div>
+   <h2>Konten FPL di X</h2>
+   <p class="lede">Analisis, pilihan kapten, dan infografik gameweek yang Khalfani bagikan di akun @FPLKhalfani.</p>
+   <a class="btn xb" href="https://x.com/FPLKhalfani">Ikuti @FPLKhalfani di X</a>
+  </div>
+  <div class="posts" id="posts"></div>
+ </div>
+</section>
+
 <section class="band league" id="liga">
  <div class="wrap">
   <h2>Bersaing di Kota Bogor</h2>
@@ -178,7 +196,7 @@ footer p{margin:8px 0 0}
  <div class="wrap">
   <div>
    <h2>Target musim ini: lebih tinggi dari Top 6%.</h2>
-   <p>Ikuti perjalanan Digigit dan diCUNHA, gameweek demi gameweek.</p>
+   <p>Ikuti perjalanan Digigit dan diCUNHA, gameweek demi gameweek, di <a href="https://x.com/FPLKhalfani">@FPLKhalfani</a>.</p>
   </div>
   <a class="btn" href="https://fantasy.premierleague.com/entry/517434/history">Lihat profil FPL · ID 517434</a>
  </div>
@@ -208,6 +226,12 @@ fetch('/api/fpl').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
  document.getElementById('gwc').insertAdjacentHTML('afterend',`<div class="gwx">${g.map(x=>`<span>${esc(x.gw)}</span>`).join('')}</div>`);
  document.getElementById('src').textContent='Sumber: API resmi Fantasy Premier League, ID 517434. Label di atas batang menandai chip yang dimainkan.';
 }).catch(()=>{document.getElementById('liveL').textContent='Data live belum bisa dimuat saat ini. Lihat profil lengkap di situs FPL.';document.getElementById('lstats').remove();document.getElementById('gwc').remove();});
+
+
+const POSTS=['2127898113402875978'];
+const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+document.getElementById('posts').innerHTML=POSTS.map(id=>`<blockquote class="twitter-tweet" data-dnt="true" data-theme="${dark?'dark':'light'}" data-lang="id"><a class="pf" href="https://twitter.com/FPLKhalfani/status/${id}">Lihat post @FPLKhalfani di X</a></blockquote>`).join('');
+const xw=document.createElement('script');xw.src='https://platform.twitter.com/widgets.js';xw.async=true;xw.charset='utf-8';document.body.appendChild(xw);
 
 const SHIRT='M7 0L3 2.2L0 7.5L4 9.5L5.2 7.8V22H18.8V7.8L20 9.5L24 7.5L21 2.2L17 0Q12 4.2 7 0Z';
 
