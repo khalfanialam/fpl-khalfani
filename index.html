@@ -55,6 +55,20 @@ h1{font-size:clamp(56px,10vw,132px)}
 .stat .big{font-size:clamp(40px,5vw,60px);white-space:nowrap}
 .stat .big.p{color:var(--pink)}
 .stat p{margin:4px 0 0;font-size:15px;opacity:.9}
+.lstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:24px}
+.ls{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:0 1px 0 var(--line)}
+.ls .big{font-size:clamp(30px,3.6vw,42px);white-space:nowrap}
+.ls p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.up{color:#0f8a4a}.dn{color:#d6245f}
+.gwc{display:flex;align-items:flex-end;gap:4px;height:240px;padding:26px 0 0;border-bottom:2px solid var(--ink);overflow-x:auto}
+.gb{flex:1 0 22px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.gb i{display:block;width:100%;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--pitch) 70%,transparent)}
+.gb.best i{background:var(--pink)}
+.gb b{font-size:13px;font-weight:700;margin-bottom:3px;white-space:nowrap}
+.gb .c{margin-bottom:4px;font-size:12px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 5px}
+.gwx{display:flex;gap:4px;font-size:13px;color:var(--mute)}
+.gwx span{flex:1 0 22px;text-align:center}
+.src{font-size:14px;color:var(--mute);margin:14px 0 0}
 h2{font-size:clamp(34px,4.5vw,50px);margin-bottom:8px}
 .lede{color:var(--mute);margin:0 0 28px;max-width:40em}
 .tl{display:grid;gap:0;border-top:2px solid var(--ink)}
@@ -97,6 +111,7 @@ footer p{margin:8px 0 0}
   <nav aria-label="Navigasi">
    <span class="tm">Digigit dan diCUNHA</span>
    <ul>
+    <li><a href="#live">Musim ini</a></li>
     <li><a href="#perjalanan">Perjalanan</a></li>
     <li><a href="#momen">Momen</a></li>
     <li><a href="#liga">Liga</a></li>
@@ -120,10 +135,20 @@ footer p{margin:8px 0 0}
  <div class="stat"><div class="big p">Top 6%</div><p>Overall rank dunia, 2025/26</p></div>
  <div class="stat"><div class="big">2.218</div><p>Total poin musim debut</p></div>
  <div class="stat"><div class="big">58,4</div><p>Rata-rata poin per GW (2.218 ÷ 38)</p></div>
- <div class="stat"><div class="big">Musim 2</div><p>2026/27, sedang berjalan</p></div>
+ <div class="stat"><div class="big" id="nowRank">Musim 2</div><p id="nowRankL">2026/27, sedang berjalan</p></div>
 </section>
 
-<section class="band" id="perjalanan">
+<section class="band" id="live">
+ <div class="wrap">
+  <h2 id="liveH">Musim 2026/27, gameweek demi gameweek</h2>
+  <p class="lede" id="liveL">Memuat data terbaru dari FPL…</p>
+  <div class="lstats" id="lstats"></div>
+  <div class="gwc" id="gwc" aria-label="Poin per gameweek"></div>
+  <p class="src" id="src"></p>
+ </div>
+</section>
+
+<section class="band" id="perjalanan" style="padding-top:0">
  <div class="wrap">
   <h2>Perjalanan dua musim</h2>
   <p class="lede">Dari manajer debutan sampai bersaing di papan atas dunia.</p>
@@ -162,6 +187,28 @@ footer p{margin:8px 0 0}
 
 <script>
 {
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const nf=n=>Number(n).toLocaleString('id-ID');
+const CH={'3xc':'TC','bboost':'BB','freehit':'FH','wildcard':'WC','manager':'AM'};
+fetch('/api/fpl').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
+ const g=d.gws||[];if(!g.length)throw 0;
+ const last=g[g.length-1],prev=g[g.length-2],best=g.reduce((a,b)=>b.pts>a.pts?b:a);
+ const pct=d.totalPlayers&&d.overallRank?d.overallRank/d.totalPlayers*100:null;
+ const mv=prev&&last.rank&&prev.rank?prev.rank-last.rank:0;
+ const ptxt=pct==null?'':(pct<1?'Top '+pct.toFixed(2).replace('.',',')+'%':'Top '+Math.ceil(pct)+'%');
+ document.getElementById('liveH').textContent='Musim 2026/27 sampai GW'+last.gw;
+ document.getElementById('liveL').textContent='Data diambil langsung dari FPL dan diperbarui otomatis.';
+ if(ptxt){document.getElementById('nowRank').textContent=ptxt;document.getElementById('nowRankL').textContent='Overall rank musim ini, GW'+last.gw;}
+ const st=[[nf(d.overallRank),'Overall rank'+(pct!=null?' dari '+nf(d.totalPlayers):'')],[nf(d.overallPoints),'Total poin'],[esc(last.pts),'Poin GW'+last.gw],[esc(best.pts),'GW terbaik (GW'+best.gw+')']];
+ if(mv)st.push([`<span class="${mv>0?'up':'dn'}">${mv>0?'▲':'▼'} ${nf(Math.abs(mv))}</span>`,'Pergerakan rank GW'+last.gw]);
+ document.getElementById('lstats').innerHTML=st.map(([a,b])=>`<div class="ls"><div class="big">${a}</div><p>${esc(b)}</p></div>`).join('');
+ const mx=Math.max(...g.map(x=>x.pts),1),chip={};(d.chips||[]).forEach(c=>chip[c.gw]=CH[c.name]||c.name);
+ document.getElementById('gwc').innerHTML=g.map(x=>`<div class="gb${x===best?' best':''}" title="GW${esc(x.gw)}: ${esc(x.pts)} poin${x.rank?', rank '+nf(x.rank):''}">${chip[x.gw]?`<span class="c">${esc(chip[x.gw])}</span>`:''}<b>${esc(x.pts)}</b><i style="height:${(x.pts/mx*82).toFixed(1)}%"></i></div>`).join('');
+ document.getElementById('gwc').insertAdjacentHTML('afterend',`<div class="gwx">${g.map(x=>`<span>${esc(x.gw)}</span>`).join('')}</div>`);
+ document.getElementById('src').textContent='Sumber: API resmi Fantasy Premier League, ID 517434. Label di atas batang menandai chip yang dimainkan.';
+}).catch(()=>{document.getElementById('liveL').textContent='Data live belum bisa dimuat saat ini. Lihat profil lengkap di situs FPL.';document.getElementById('lstats').remove();document.getElementById('gwc').remove();});
+
 const SHIRT='M7 0L3 2.2L0 7.5L4 9.5L5.2 7.8V22H18.8V7.8L20 9.5L24 7.5L21 2.2L17 0Q12 4.2 7 0Z';
 
 const tl=[
