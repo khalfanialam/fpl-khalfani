@@ -1,10 +1,10 @@
 {
  "team": "Digigit dan diCUNHA",
  "overallPoints": 882,
- "overallRank": 132514,
+ "overallRank": 180996,
  "gwPoints": 61,
  "currentEvent": 14,
- "totalPlayers": 11384753,
+ "totalPlayers": 11389628,
  "gws": [
   {
    "gw": 1,
@@ -127,10 +127,10 @@
    "gw": 14,
    "pts": 61,
    "total": 882,
-   "rank": 132547,
+   "rank": 180996,
    "hit": 0,
-   "bench": 6,
-   "avg": 36
+   "bench": 12,
+   "avg": 45
   }
  ],
  "chips": [
@@ -288,7 +288,7 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 0
+    "pts": 2
    },
    {
     "name": "Barnes",
@@ -299,7 +299,7 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 0
+    "pts": 2
    },
    {
     "name": "Hall",
@@ -310,7 +310,7 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 0
+    "pts": 2
    },
    {
     "name": "De Cuyper",
@@ -325,5 +325,5 @@
    }
   ]
  },
- "updated": "2026-12-06T05:35:45.385Z"
+ "updated": "2026-12-06T23:28:33.039Z"
 }
