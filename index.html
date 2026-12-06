@@ -17,6 +17,8 @@
 <meta name="twitter:site" content="@FPLKhalfani">
 <meta name="twitter:image" content="https://fpl-khalfani.vercel.app/og.png">
 <meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/banner.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 28 26'%3E%3Cpath d='M7 0L3 2.2L0 7.5L4 9.5L5.2 7.8V22H18.8V7.8L20 9.5L24 7.5L21 2.2L17 0Q12 4.2 7 0Z' fill='%231d9bf0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,10 +60,16 @@ button{font:inherit;color:inherit}
 .pill.line{border-color:color-mix(in srgb,var(--mute) 45%,transparent)}
 .pill.line:hover{background:var(--hov)}
 .pill svg{width:18px;height:18px;fill:currentColor}
-.banner{position:relative;height:clamp(190px,26vw,300px);margin-top:16px;border-radius:20px;overflow:hidden;background:var(--field)}
-.banner svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.banner{position:relative;aspect-ratio:3/1;margin-top:16px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.banner img{display:block;width:100%;height:100%;object-fit:cover}
+.t6{position:relative;height:clamp(170px,22vw,240px);border-radius:16px;overflow:hidden;background:var(--field);margin-bottom:12px}
+.t6 svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.t6w{background:var(--card);border-radius:20px;padding:14px 14px 16px;margin-bottom:clamp(28px,4vw,40px)}
+.t6w h3{font-size:18px;margin:4px 4px 0}
+.t6w .legend{margin:6px 4px 0}
 .prow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:calc(clamp(84px,11vw,134px) / -2);padding-left:clamp(12px,2.4vw,28px)}
-.av{width:clamp(84px,11vw,134px);aspect-ratio:1;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;border:4px solid var(--bg);position:relative;z-index:1}
+.av{width:clamp(84px,11vw,134px);aspect-ratio:1;border-radius:50%;background:#fff;border:4px solid var(--bg);position:relative;z-index:1;overflow:hidden}
+.av img{display:block;width:100%;height:100%;object-fit:cover}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .who{padding:14px 0 0}
 h1{font-size:clamp(30px,4.2vw,44px);font-weight:800}
@@ -197,9 +205,9 @@ footer{border-top:1px solid var(--line);padding:clamp(36px,5vw,56px) 0 24px}
 
 <main>
 <section class="wrap" aria-label="Profil">
- <div class="banner" role="img" aria-label="Lapangan berisi 100 jersey yang mewakili 100 manajer FPL; 6 jersey menyala biru, menandai Top 6 persen dunia tempat Khalfani finis musim 2025/26."><svg id="pitch"></svg></div>
+ <div class="banner"><img src="/banner.webp" alt="Header @FPLKhalfani" width="1500" height="500"></div>
  <div class="prow">
-  <div class="av" aria-hidden="true">KA</div>
+  <div class="av"><img src="/avatar.webp" alt="Foto profil Khalfani Alam" width="400" height="400"></div>
   <div class="acts">
    <button class="pill line" type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 7.3 7.3l1.4 1.4L11 6.4V15h2V6.4l2.3 2.3 1.4-1.4L12 2.6zM5 13v6.5c0 .8.7 1.5 1.5 1.5h11c.8 0 1.5-.7 1.5-1.5V13h-2v6H7v-6H5z"/></svg>Bagikan</button>
    <a class="pill solid" href="https://fantasy.premierleague.com/entry/517434/history">Profil FPL</a>
@@ -219,7 +227,6 @@ footer{border-top:1px solid var(--line);padding:clamp(36px,5vw,56px) 0 24px}
    <span><b id="cP25">2.218</b> poin musim debut</span>
    <span><b id="cRank">–</b> rank musim ini</span>
   </div>
-  <p class="legend"><span><span class="sw"></span>Banner: 6 dari setiap 100 manajer, yaitu Top 6% dunia tempat Khalfani finis 2025/26</span></p>
  </div>
 </section>
 
@@ -254,6 +261,11 @@ footer{border-top:1px solid var(--line);padding:clamp(36px,5vw,56px) 0 24px}
 <section class="sec" id="perjalanan">
  <div class="wrap">
   <div class="sh"><div><h2>Perjalanan dua musim</h2><p class="sub">Dari manajer debutan sampai bersaing di papan atas dunia.</p></div></div>
+  <div class="t6w">
+   <div class="t6" role="img" aria-label="Lapangan berisi 100 jersey yang mewakili 100 manajer FPL; 6 jersey menyala biru, menandai Top 6 persen dunia tempat Khalfani finis musim 2025/26."><svg id="pitch"></svg></div>
+   <h3>Musim debut 2025/26: Top 6% dunia</h3>
+   <p class="legend"><span><span class="sw"></span>6 dari setiap 100 manajer FPL, tempat Khalfani finis</span><span><span class="sw g"></span>94 manajer lainnya</span></p>
+  </div>
   <ol class="tl" id="tl"></ol>
  </div>
 </section>
