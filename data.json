@@ -1,0 +1,329 @@
+{
+ "team": "Digigit dan diCUNHA",
+ "overallPoints": 882,
+ "overallRank": 132514,
+ "gwPoints": 61,
+ "currentEvent": 14,
+ "totalPlayers": 11384753,
+ "gws": [
+  {
+   "gw": 1,
+   "pts": 55,
+   "total": 55,
+   "rank": 2935782,
+   "hit": 0,
+   "bench": 10,
+   "avg": 50
+  },
+  {
+   "gw": 2,
+   "pts": 115,
+   "total": 170,
+   "rank": 481842,
+   "hit": 0,
+   "bench": 12,
+   "avg": 81
+  },
+  {
+   "gw": 3,
+   "pts": 68,
+   "total": 238,
+   "rank": 116139,
+   "hit": 0,
+   "bench": 11,
+   "avg": 51
+  },
+  {
+   "gw": 4,
+   "pts": 74,
+   "total": 312,
+   "rank": 336618,
+   "hit": 0,
+   "bench": 0,
+   "avg": 69
+  },
+  {
+   "gw": 5,
+   "pts": 61,
+   "total": 369,
+   "rank": 214938,
+   "hit": 4,
+   "bench": 8,
+   "avg": 48
+  },
+  {
+   "gw": 6,
+   "pts": 67,
+   "total": 436,
+   "rank": 280008,
+   "hit": 0,
+   "bench": 10,
+   "avg": 58
+  },
+  {
+   "gw": 7,
+   "pts": 87,
+   "total": 523,
+   "rank": 96787,
+   "hit": 0,
+   "bench": 8,
+   "avg": 59
+  },
+  {
+   "gw": 8,
+   "pts": 48,
+   "total": 571,
+   "rank": 102550,
+   "hit": 0,
+   "bench": 13,
+   "avg": 45
+  },
+  {
+   "gw": 9,
+   "pts": 50,
+   "total": 621,
+   "rank": 202267,
+   "hit": 0,
+   "bench": 24,
+   "avg": 47
+  },
+  {
+   "gw": 10,
+   "pts": 64,
+   "total": 685,
+   "rank": 217942,
+   "hit": 0,
+   "bench": 9,
+   "avg": 55
+  },
+  {
+   "gw": 11,
+   "pts": 33,
+   "total": 718,
+   "rank": 271003,
+   "hit": 0,
+   "bench": 14,
+   "avg": 35
+  },
+  {
+   "gw": 12,
+   "pts": 65,
+   "total": 783,
+   "rank": 156049,
+   "hit": 0,
+   "bench": 18,
+   "avg": 46
+  },
+  {
+   "gw": 13,
+   "pts": 38,
+   "total": 821,
+   "rank": 271905,
+   "hit": 0,
+   "bench": 17,
+   "avg": 43
+  },
+  {
+   "gw": 14,
+   "pts": 61,
+   "total": 882,
+   "rank": 132547,
+   "hit": 0,
+   "bench": 6,
+   "avg": 36
+  }
+ ],
+ "chips": [
+  {
+   "name": "bboost",
+   "gw": 4
+  },
+  {
+   "name": "3xc",
+   "gw": 7
+  },
+  {
+   "name": "freehit",
+   "gw": 14
+  }
+ ],
+ "past": [
+  {
+   "season": "2025/26",
+   "pts": 2218,
+   "rank": 716022
+  }
+ ],
+ "squad": {
+  "gw": 14,
+  "chip": "freehit",
+  "players": [
+   {
+    "name": "Suzuki",
+    "team": "AVL",
+    "pos": 1,
+    "slot": 1,
+    "bench": false,
+    "mult": 1,
+    "cap": false,
+    "vc": false,
+    "pts": 1
+   },
+   {
+    "name": "Muharemović",
+    "team": "LEE",
+    "pos": 2,
+    "slot": 2,
+    "bench": false,
+    "mult": 1,
+    "cap": false,
+    "vc": false,
+    "pts": 4
+   },
+   {
+    "name": "Bogle",
+    "team": "LEE",
+    "pos": 2,
+    "slot": 3,
+    "bench": false,
+    "mult": 1,
+    "cap": false,
+    "vc": false,
+    "pts": 2
+   },
+   {
+    "name": "Silva",
+    "team": "BOU",
+    "pos": 2,
+    "slot": 4,
+    "bench": false,
+    "mult": 1,
+    "cap": false,
+    "vc": false,
+    "pts": 1
+   },
+   {
+    "name": "Manzambi",
+    "team": "AVL",
+    "pos": 3,
+    "slot": 5,
+    "bench": false,
+    "mult": 1,
+    "cap": false,
+    "vc": false,
+    "pts": 1
+   },
+   {
+    "name": "B.Fernandes",
+    "team": "MUN",
+    "pos": 3,
+    "slot": 6,
+    "bench": false,
+    "mult": 2,
+    "cap": true,
+    "vc": false,
+    "pts": 16
+   },
+   {
+    "name": "Mbeumo",
+    "team": "MUN",
+    "pos": 3,
+    "slot": 7,
+    "bench": false,
+    "mult": 1,
+    "cap": false,
+    "vc": false,
+    "pts": 2
+   },
+   {
+    "name": "Tavernier",
+    "team": "BOU",
+    "pos": 3,
+    "slot": 8,
+    "bench": false,
+    "mult": 1,
+    "cap": false,
+    "vc": false,
+    "pts": 2
+   },
+   {
+    "name": "Calvert-Lewin",
+    "team": "LEE",
+    "pos": 4,
+    "slot": 9,
+    "bench": false,
+    "mult": 1,
+    "cap": false,
+    "vc": true,
+    "pts": 13
+   },
+   {
+    "name": "N.Jackson",
+    "team": "AVL",
+    "pos": 4,
+    "slot": 10,
+    "bench": false,
+    "mult": 1,
+    "cap": false,
+    "vc": false,
+    "pts": 1
+   },
+   {
+    "name": "Evanilson",
+    "team": "BOU",
+    "pos": 4,
+    "slot": 11,
+    "bench": false,
+    "mult": 1,
+    "cap": false,
+    "vc": false,
+    "pts": 2
+   },
+   {
+    "name": "Horníček",
+    "team": "NEW",
+    "pos": 1,
+    "slot": 12,
+    "bench": true,
+    "mult": 0,
+    "cap": false,
+    "vc": false,
+    "pts": 0
+   },
+   {
+    "name": "Barnes",
+    "team": "NEW",
+    "pos": 3,
+    "slot": 13,
+    "bench": true,
+    "mult": 0,
+    "cap": false,
+    "vc": false,
+    "pts": 0
+   },
+   {
+    "name": "Hall",
+    "team": "NEW",
+    "pos": 2,
+    "slot": 14,
+    "bench": true,
+    "mult": 0,
+    "cap": false,
+    "vc": false,
+    "pts": 0
+   },
+   {
+    "name": "De Cuyper",
+    "team": "BHA",
+    "pos": 2,
+    "slot": 15,
+    "bench": true,
+    "mult": 0,
+    "cap": false,
+    "vc": false,
+    "pts": 6
+   }
+  ]
+ },
+ "updated": "2026-12-06T05:35:45.385Z"
+}
