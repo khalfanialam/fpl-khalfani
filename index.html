@@ -133,20 +133,28 @@ h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
 .badge{display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
 .sq{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
 .pc{display:grid;gap:12px}
-.pitch{position:relative;border-radius:20px;background:repeating-linear-gradient(180deg,#127247 0 12.5%,#0f6940 12.5% 25%);padding:26px 8px;display:grid;gap:12px;overflow:hidden;min-height:470px;align-content:space-around}
-.pitch::before{content:"";position:absolute;inset:12px;border:2px solid rgba(255,255,255,.5);border-radius:6px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) center/100% 2px no-repeat;pointer-events:none}
-.prw{display:flex;justify-content:space-evenly;gap:4px;position:relative;z-index:1}
-.pl{display:flex;flex-direction:column;align-items:center;flex:1 1 0;max-width:96px;position:relative}
-.pl svg{width:clamp(38px,4.8vw,50px);height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.pl .nm{margin-top:4px;background:#fff;color:#0b1328;font-size:13px;font-weight:700;padding:2px 6px;border-radius:6px 6px 0 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
-.pl .pp{font-size:13px;font-weight:700;background:#0b1328;color:#fff;padding:1px 8px;border-radius:0 0 6px 6px;line-height:1.35;min-width:2.4em;text-align:center}
-.pl .bd{position:absolute;top:-6px;right:calc(50% - 32px);width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+.pc{display:grid;gap:0;border-radius:18px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line);background:var(--card)}
+.ptop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:14px 16px;text-align:center}
+.ptop p{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
+.ptop b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.ptop .fp{background:var(--navy);color:#fff;border-radius:14px;padding:10px 22px;border-bottom:4px solid var(--red)}
+.ptop .fp p{color:rgba(255,255,255,.8)}
+.ptop .fp b{color:#fff;font-size:40px;line-height:1.05}
+.pitch{position:relative;overflow:hidden;background:#2f8a45;padding:30px 4px 26px;display:grid;gap:10px;align-content:space-between;min-height:540px}
+.pitch .mk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.prw{display:flex;justify-content:space-evenly;gap:2px;position:relative;z-index:1}
+.pl{display:flex;flex-direction:column;align-items:center;width:clamp(60px,8.6vw,84px);position:relative}
+.pl svg{width:clamp(40px,5vw,54px);height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.pl .nm{margin-top:3px;width:100%;background:#fff;color:#0b1328;font-size:12px;font-weight:700;padding:3px 4px;border-radius:5px 5px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;text-align:center}
+.pl .pp{width:100%;font-size:12px;font-weight:700;background:var(--navy);color:#fff;padding:2px 4px;border-radius:0 0 5px 5px;line-height:1.3;text-align:center}
+.pl .bd{position:absolute;top:-2px;left:calc(50% - clamp(30px,3.6vw,36px));width:21px;height:21px;border-radius:50%;background:#0b1328;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff;z-index:2}
 .pl .bd.v{background:#fff;color:#0b1328;border-color:#0b1328}
-.bench{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:12px 6px 14px}
-.bench p{margin:0 0 10px;text-align:center;font-size:13px;font-weight:700;color:var(--mute)}
+.bench{background:#bfe3c6;padding:10px 4px 16px}
 .bench .prw{justify-content:space-around}
+.bench .pl .bl{font-size:11px;font-weight:800;color:#14532d;letter-spacing:.04em;margin-bottom:4px}
+.bench h4{margin:0 0 8px;text-align:center;font-size:12px;font-weight:800;color:#14532d;letter-spacing:.08em;text-transform:uppercase}
 .side{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
-.side .kc .v{font-size:22px;white-space:normal;overflow-wrap:anywhere}
+.side .kc .v{font-size:clamp(17px,4.6vw,22px);overflow:hidden;text-overflow:ellipsis}
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .fc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .fc .ic{width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);display:grid;place-items:center;margin-bottom:16px}
@@ -203,7 +211,7 @@ footer .logo{color:#fff}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:1020px){.nav,.nb .cta{display:none}.mb{display:grid}.nb.open .nav{display:flex;flex-direction:column;position:absolute;top:68px;left:12px;right:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--sh)}.nb.open .nav a{padding:14px;opacity:1}.nb.open .nav a:hover,.nb.open .nav a.on{background:var(--hov)}.nb.open .nav .mcta{display:flex;justify-content:center;margin-top:6px;background:var(--red);color:#fff;font-weight:700}}
 @media(max-width:900px){.hgrid,.wb,.sq,.fgrid,.com,.xp{grid-template-columns:minmax(0,1fr)}.tiles{border-right:0;border-bottom:1px solid var(--line)}.mom,.feat{grid-template-columns:minmax(0,1fr)}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
-@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{height:250px}.pitch{min-height:400px;padding:22px 4px}.pl .nm{padding:1px 4px}.mv{height:150px}.hero{background:linear-gradient(to bottom,var(--navy) calc(100% - 110px),var(--bg) calc(100% - 110px))}.tile{padding:14px 16px}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{height:250px}.pitch{min-height:470px;padding:24px 2px 20px}.pl .nm,.pl .pp{font-size:11px;padding-inline:2px}.ptop{padding:12px 10px}.ptop b{font-size:18px}.ptop .fp{padding:8px 14px}.ptop .fp b{font-size:32px}.mv{height:150px}.hero{background:linear-gradient(to bottom,var(--navy) calc(100% - 110px),var(--bg) calc(100% - 110px))}.tile{padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grow .b{animation:none}.toast,.tip,.btn,.nb{transition:none}.btn:hover{transform:none}}
 </style>
 </head>
@@ -493,19 +501,23 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
  $('cH').textContent=mode==='pts'?'Points per gameweek':'Overall rank per gameweek';legend();drawChart();
 }));
 
+const MK=`<svg class="mk" viewBox="0 0 400 330" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><pattern id="stp" width="400" height="66" patternUnits="userSpaceOnUse"><rect width="400" height="33" fill="#34944b"/><rect y="33" width="400" height="33" fill="#2d8643"/></pattern></defs><rect x="-200" y="-40" width="800" height="420" fill="url(#stp)"/><g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2"><rect x="10" y="12" width="380" height="300"/><rect x="167" y="3" width="66" height="9"/><rect x="87" y="12" width="226" height="92"/><rect x="149" y="12" width="102" height="31"/><path d="M160 104A51 51 0 0 0 240 104"/><path d="M10 312H390"/><path d="M149 312A51 51 0 0 1 251 312"/></g><g fill="rgba(255,255,255,.75)"><circle cx="200" cy="74" r="2.5"/><circle cx="200" cy="312" r="3"/></g></svg>`;
 const squad=d=>{
  const s=d.squad,el=$('sq');
  if(!s||!s.players||!s.players.length){el.innerHTML='<div class="empty">Skuad belum tersedia.</div>';return}
  $('sH').textContent='Skuad GW'+s.gw;
  const cb=$('chipB');cb.textContent='Chip: '+(s.chip?(CHN[s.chip]||s.chip):'none');cb.hidden=false;
  const pts=p=>p.mult>1?p.pts*p.mult:p.pts;
- const tok=p=>`<div class="pl">${kitSvg(p.team,p.pos===1)}${p.cap?'<span class="bd">C</span>':p.vc?'<span class="bd v">V</span>':''}<span class="nm" title="${esc(p.name)} (${esc(p.team)})">${esc(p.name)}</span><span class="pp num">${esc(pts(p))}</span></div>`;
+ const PS={1:'GKP',2:'DEF',3:'MID',4:'FWD'};
+ const tok=(p,lab)=>`<div class="pl">${lab?`<span class="bl">${lab}</span>`:''}${kitSvg(p.team,p.pos===1)}${p.cap?'<span class="bd" title="Captain">C</span>':p.vc?'<span class="bd v" title="Vice-captain">V</span>':''}<span class="nm" title="${esc(p.name)} (${esc(p.team)})">${esc(p.name)}</span><span class="pp num">${esc(pts(p))}</span></div>`;
  const xi=s.players.filter(p=>!p.bench),bn=s.players.filter(p=>p.bench).sort((a,b)=>a.slot-b.slot);
  const rows=[1,2,3,4].map(t=>xi.filter(p=>p.pos===t)).filter(r=>r.length);
  const cap=s.players.find(p=>p.cap),vc=s.players.find(p=>p.vc),gp=(d.gws.find(x=>x.gw===s.gw)||{}).pts;
  const form=[2,3,4].map(t=>xi.filter(p=>p.pos===t).length).join('-');
- const info=[['Points',gp??'–'],['Formation',form],['Captain',cap?esc(cap.name):'–'],['Vice-captain',vc?esc(vc.name):'–']];
- el.innerHTML=`<div class="sq"><div class="pc"><div class="pitch" role="img" aria-label="Susunan pemain GW${esc(s.gw)}, formasi ${form}">${rows.map(r=>`<div class="prw">${r.map(tok).join('')}</div>`).join('')}</div><div class="bench"><p>Bench</p><div class="prw">${bn.map(tok).join('')}</div></div></div><div class="side num">${info.map(([a,b])=>`<div class="kc"><p>${a}</p><div class="v">${b}</div></div>`).join('')}</div></div>`;
+ const gr=d.gws.find(x=>x.gw===s.gw)||{};
+ const info=[['Captain',cap?esc(cap.name):'–'],['Vice-captain',vc?esc(vc.name):'–'],['Formation',form],['Bench points',gr.bench??'–']];
+ const top=`<div class="ptop num"><div><p>Average</p><b>${esc(gr.avg??'–')}</b></div><div class="fp"><p>Final Points</p><b>${esc(gp??'–')}</b></div><div><p>Overall rank</p><b>${gr.rank?nf(gr.rank):'–'}</b></div></div>`;
+ el.innerHTML=`<div class="sq"><div class="pc">${top}<div class="pitch" role="img" aria-label="Susunan pemain GW${esc(s.gw)}, formasi ${form}">${MK}${rows.map(r=>`<div class="prw">${r.map(p=>tok(p)).join('')}</div>`).join('')}</div><div class="bench"><h4>Substitutes</h4><div class="prw">${(()=>{let n=0;return bn.map(p=>tok(p,p.pos===1?'GKP':(++n)+'. '+PS[p.pos]))})().join('')}</div></div></div><div class="side num">${info.map(([a,b])=>`<div class="kc"><p>${a}</p><div class="v">${b}</div></div>`).join('')}</div></div>`;
 };
 
 fetch('/data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
