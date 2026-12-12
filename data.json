@@ -1,10 +1,10 @@
 {
  "team": "Digigit dan diCUNHA",
  "overallPoints": 882,
- "overallRank": 180996,
+ "overallRank": 181552,
  "gwPoints": 61,
  "currentEvent": 14,
- "totalPlayers": 11389628,
+ "totalPlayers": 11408229,
  "gws": [
   {
    "gw": 1,
@@ -127,10 +127,10 @@
    "gw": 14,
    "pts": 61,
    "total": 882,
-   "rank": 180996,
+   "rank": 181552,
    "hit": 0,
    "bench": 12,
-   "avg": 45
+   "avg": 48
   }
  ],
  "chips": [
@@ -325,5 +325,5 @@
    }
   ]
  },
- "updated": "2026-12-06T23:28:33.039Z"
+ "updated": "2026-12-12T13:15:16.808Z"
 }
