@@ -519,7 +519,7 @@ const squad=d=>{
  const form=[2,3,4].map(t=>xi.filter(p=>p.pos===t).length).join('-');
  const gr=d.gws.find(x=>x.gw===s.gw)||{};
  const info=[['Captain',cap?esc(cap.name):'–'],['Vice-captain',vc?esc(vc.name):'–'],['Formation',form],played?['Bench points',gr.bench??'–']:['Chip',s.chip?esc(CHN[s.chip]||s.chip):'None']];
- const top=!played?`<div class="ptop num"><div><p>Captain</p><b>${cap?esc(cap.name):'–'}</b></div><div class="fp"><p>Upcoming</p><b>GW${esc(s.gw)}</b></div><div><p>Formation</p><b>${form}</b></div></div>`:`<div class="ptop num"><div><p>Average</p><b>${esc(gr.avg??'–')}</b></div><div class="fp"><p>Final Points</p><b>${esc(gp??'–')}</b></div><div><p>Overall rank</p><b>${gr.rank?nf(gr.rank):'–'}</b></div></div>`;
+ const top=!played?`<div class="ptop num"><div><p>Captain</p><b>${cap?esc(cap.name):'–'}</b></div><div class="fp"><p>Points</p><b>0</b></div><div><p>Formation</p><b>${form}</b></div></div>`:`<div class="ptop num"><div><p>Average</p><b>${esc(gr.avg??'–')}</b></div><div class="fp"><p>Final Points</p><b>${esc(gp??'–')}</b></div><div><p>Overall rank</p><b>${gr.rank?nf(gr.rank):'–'}</b></div></div>`;
  el.innerHTML=`<div class="sq"><div class="pc">${top}<div class="pitch" role="img" aria-label="Susunan pemain GW${esc(s.gw)}, formasi ${form}">${MK}${rows.map(r=>`<div class="prw">${r.map(p=>tok(p)).join('')}</div>`).join('')}</div><div class="bench"><h4>Substitutes</h4><div class="prw">${(()=>{let n=0;return bn.map(p=>tok(p,p.pos===1?'GKP':(++n)+'. '+PS[p.pos]))})().join('')}</div></div></div><div class="side num">${info.map(([a,b])=>`<div class="kc"><p>${a}</p><div class="v">${b}</div></div>`).join('')}</div></div>`;
 };
 
