@@ -344,7 +344,6 @@ footer .logo{color:#fff}
    <details><summary>Apa itu FPL?</summary><p>Fantasy Premier League adalah permainan resmi Liga Inggris. Setiap manajer menyusun 15 pemain dengan anggaran £100 juta, memilih kapten setiap gameweek, dan mengumpulkan poin dari performa nyata para pemain.</p></details>
    <details><summary>Dari mana data di halaman ini?</summary><p>Semua angka berasal dari data resmi FPL untuk Manager ID 517434, termasuk riwayat musim debut 2025/26.</p></details>
    <details><summary>Kapan angkanya diperbarui?</summary><p>Angka di halaman ini diperbarui secara manual oleh Khalfani, biasanya setelah sebuah gameweek selesai dan poin bonus sudah final. Tanggal pembaruan terakhir tercantum di bagian Performa.</p></details>
-   <details><summary>Bagaimana cara mengikuti kontennya?</summary><p>Ikuti @FPLKhalfani di X untuk recap gameweek, analisis fixture, tren transfer, dan pilihan kapten setiap pekan.</p></details>
   </div>
  </div>
 </section>
@@ -531,7 +530,7 @@ fetch('/data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.st
  $('sq').innerHTML='<div class="empty">Skuad belum tersedia.</div>';
 });
 
-const POSTS=['2127898113402875978'];
+const POSTS=['2131738403171656070'];
 const root=document.documentElement,dark=root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
 $('posts').innerHTML=POSTS.map(id=>`<blockquote class="twitter-tweet" data-dnt="true" data-theme="${dark?'dark':'light'}" data-lang="id"><a class="pf" href="https://twitter.com/FPLKhalfani/status/${id}">Lihat post terbaru @FPLKhalfani di X <span aria-hidden="true">→</span></a></blockquote>`).join('');
 const xw=document.createElement('script');xw.src='https://platform.twitter.com/widgets.js';xw.async=true;document.body.appendChild(xw);
