@@ -155,173 +155,189 @@
   }
  ],
  "squad": {
-  "gw": 14,
-  "chip": "freehit",
+  "gw": 15,
+  "chip": null,
+  "manual": true,
   "players": [
    {
-    "name": "Suzuki",
-    "team": "AVL",
+    "name": "Verbruggen",
+    "team": "BHA",
     "pos": 1,
     "slot": 1,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 1
+    "pts": null,
+    "fix": "EVE (H)"
    },
    {
-    "name": "Muharemović",
-    "team": "LEE",
+    "name": "Van Hecke",
+    "team": "TOT",
     "pos": 2,
     "slot": 2,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 4
+    "pts": null,
+    "fix": "HUL (A)"
    },
    {
-    "name": "Bogle",
-    "team": "LEE",
+    "name": "Vuskovic",
+    "team": "BHA",
     "pos": 2,
     "slot": 3,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 2
+    "pts": null,
+    "fix": "EVE (H)"
    },
    {
-    "name": "Silva",
-    "team": "BOU",
+    "name": "Hall",
+    "team": "NEW",
     "pos": 2,
     "slot": 4,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 1
+    "pts": null,
+    "fix": "IPS (A)"
    },
    {
-    "name": "Manzambi",
-    "team": "AVL",
+    "name": "Mbeumo",
+    "team": "MUN",
     "pos": 3,
     "slot": 5,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 1
+    "pts": null,
+    "fix": "CRY (A)"
    },
    {
-    "name": "B.Fernandes",
-    "team": "MUN",
+    "name": "Manzambi",
+    "team": "AVL",
     "pos": 3,
     "slot": 6,
     "bench": false,
-    "mult": 2,
-    "cap": true,
+    "mult": 1,
+    "cap": false,
     "vc": false,
-    "pts": 16
+    "pts": null,
+    "fix": "COV (A)"
    },
    {
-    "name": "Mbeumo",
-    "team": "MUN",
+    "name": "Palmer",
+    "team": "CHE",
     "pos": 3,
     "slot": 7,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 2
+    "pts": null,
+    "fix": "MCI (A)"
    },
    {
-    "name": "Tavernier",
-    "team": "BOU",
+    "name": "Ødegaard",
+    "team": "ARS",
     "pos": 3,
     "slot": 8,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 2
+    "pts": null,
+    "fix": "BOU (H)"
    },
    {
-    "name": "Calvert-Lewin",
-    "team": "LEE",
-    "pos": 4,
+    "name": "Gomez",
+    "team": "BHA",
+    "pos": 3,
     "slot": 9,
     "bench": false,
     "mult": 1,
     "cap": false,
-    "vc": true,
-    "pts": 13
+    "vc": false,
+    "pts": null,
+    "fix": "EVE (H)"
    },
    {
-    "name": "N.Jackson",
-    "team": "AVL",
+    "name": "Isak",
+    "team": "LIV",
     "pos": 4,
     "slot": 10,
     "bench": false,
     "mult": 1,
     "cap": false,
-    "vc": false,
-    "pts": 1
+    "vc": true,
+    "pts": null,
+    "fix": "LEE (H)"
    },
    {
-    "name": "Evanilson",
-    "team": "BOU",
+    "name": "Haaland",
+    "team": "MCI",
     "pos": 4,
     "slot": 11,
     "bench": false,
-    "mult": 1,
-    "cap": false,
+    "mult": 2,
+    "cap": true,
     "vc": false,
-    "pts": 2
+    "pts": null,
+    "fix": "CHE (H)"
    },
    {
-    "name": "Horníček",
-    "team": "NEW",
+    "name": "Kinsky",
+    "team": "TOT",
     "pos": 1,
     "slot": 12,
     "bench": true,
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 2
+    "pts": null,
+    "fix": "HUL (A)"
    },
    {
-    "name": "Barnes",
-    "team": "NEW",
-    "pos": 3,
+    "name": "Calvert-Lewin",
+    "team": "LEE",
+    "pos": 4,
     "slot": 13,
     "bench": true,
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 2
+    "pts": null,
+    "fix": "LIV (A)"
    },
    {
-    "name": "Hall",
-    "team": "NEW",
+    "name": "Muharemović",
+    "team": "LEE",
     "pos": 2,
     "slot": 14,
     "bench": true,
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 2
+    "pts": null,
+    "fix": "LIV (A)"
    },
    {
-    "name": "De Cuyper",
-    "team": "BHA",
+    "name": "van Ewijk",
+    "team": "COV",
     "pos": 2,
     "slot": 15,
     "bench": true,
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 6
+    "pts": null,
+    "fix": "AVL (H)"
    }
   ]
  },

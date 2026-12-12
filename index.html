@@ -294,7 +294,7 @@ footer .logo{color:#fff}
 
 <section class="sec alt" id="skuad">
  <div class="wrap">
-  <div class="sh"><div><h2 id="sH">Skuad gameweek terbaru</h2><p class="sub">Sebelas pemain inti dengan seragam klubnya, kapten, dan bangku cadangan.</p></div><span class="badge" id="chipB" hidden></span></div>
+  <div class="sh"><div><h2 id="sH">Skuad gameweek terbaru</h2><p class="sub" id="sS">Sebelas pemain inti dengan seragam klubnya, kapten, dan bangku cadangan.</p></div><span class="badge" id="chipB" hidden></span></div>
   <div id="sq"><div class="empty">Memuat skuad…</div></div>
  </div>
 </section>
@@ -420,7 +420,7 @@ const moments=d=>{
  const g2=gw(2),b2=!best||best.gw===2;
  const tc=(d&&d.chips||[]).find(c=>c.name==='3xc'),tg=tc?tc.gw:7,gt=gw(tg);
  const sq=d&&d.squad&&d.squad.players||[],hl=sq.find(p=>/haaland/i.test(p.name));
- const hp=hl?(hl.mult>1?hl.pts*hl.mult:hl.pts):null;
+ const hp=hl&&hl.pts!=null?(hl.mult>1?hl.pts*hl.mult:hl.pts):null;
  const mom=[
   {bg:'#da291c',fg:'#fff',kit:kitSvg('MUN',0,8),big:g2?String(g2.pts):'GW2',bl:g2?'poin di GW2':'Bruno meledak',k:b2?'GW terbaik musim ini':'Momen Bruno',h:'Bruno Fernandes meledak di GW2',p:g2&&!b2?`Ledakan awal musim yang sempat jadi rekor. Kini rekor dipegang GW${best.gw} dengan ${best.pts} poin.`:'Gameweek dengan poin tertinggi musim 2026/27 sejauh ini, dimotori Bruno Fernandes.'},
   {bg:'#0c1f4a',fg:'#fff',kit:kitSvg('MCI',0,9),big:'Triple Captain',sm:1,bl:gt?`${gt.pts} poin di GW${tg}`:`GW${tg}`,k:'Chip Triple Captain',h:`Haaland jadi Triple Captain di GW${tg}`,p:'Keputusan berani: ban kapten tiga kali lipat untuk mesin gol Manchester City.'},
@@ -506,8 +506,10 @@ const squad=d=>{
  const s=d.squad,el=$('sq');
  if(!s||!s.players||!s.players.length){el.innerHTML='<div class="empty">Skuad belum tersedia.</div>';return}
  $('sH').textContent='Skuad GW'+s.gw;
+ if(s.manual||!s.players.some(p=>p.pts!=null))$('sS').textContent='Susunan pemain untuk GW'+s.gw+' beserta lawan tiap pemain. Poin akan muncul setelah gameweek dimainkan.';
  const cb=$('chipB');cb.textContent='Chip: '+(s.chip?(CHN[s.chip]||s.chip):'none');cb.hidden=false;
- const pts=p=>p.mult>1?p.pts*p.mult:p.pts;
+ const played=s.players.some(p=>p.pts!=null)&&!s.manual;
+ const pts=p=>!played?(p.fix||'–'):p.mult>1?p.pts*p.mult:p.pts;
  const PS={1:'GKP',2:'DEF',3:'MID',4:'FWD'};
  const tok=(p,lab)=>`<div class="pl">${lab?`<span class="bl">${lab}</span>`:''}${kitSvg(p.team,p.pos===1)}${p.cap?'<span class="bd" title="Captain">C</span>':p.vc?'<span class="bd v" title="Vice-captain">V</span>':''}<span class="nm" title="${esc(p.name)} (${esc(p.team)})">${esc(p.name)}</span><span class="pp num">${esc(pts(p))}</span></div>`;
  const xi=s.players.filter(p=>!p.bench),bn=s.players.filter(p=>p.bench).sort((a,b)=>a.slot-b.slot);
@@ -515,8 +517,8 @@ const squad=d=>{
  const cap=s.players.find(p=>p.cap),vc=s.players.find(p=>p.vc),gp=(d.gws.find(x=>x.gw===s.gw)||{}).pts;
  const form=[2,3,4].map(t=>xi.filter(p=>p.pos===t).length).join('-');
  const gr=d.gws.find(x=>x.gw===s.gw)||{};
- const info=[['Captain',cap?esc(cap.name):'–'],['Vice-captain',vc?esc(vc.name):'–'],['Formation',form],['Bench points',gr.bench??'–']];
- const top=`<div class="ptop num"><div><p>Average</p><b>${esc(gr.avg??'–')}</b></div><div class="fp"><p>Final Points</p><b>${esc(gp??'–')}</b></div><div><p>Overall rank</p><b>${gr.rank?nf(gr.rank):'–'}</b></div></div>`;
+ const info=[['Captain',cap?esc(cap.name):'–'],['Vice-captain',vc?esc(vc.name):'–'],['Formation',form],played?['Bench points',gr.bench??'–']:['Chip',s.chip?esc(CHN[s.chip]||s.chip):'None']];
+ const top=!played?`<div class="ptop num"><div><p>Captain</p><b>${cap?esc(cap.name):'–'}</b></div><div class="fp"><p>Upcoming</p><b>GW${esc(s.gw)}</b></div><div><p>Formation</p><b>${form}</b></div></div>`:`<div class="ptop num"><div><p>Average</p><b>${esc(gr.avg??'–')}</b></div><div class="fp"><p>Final Points</p><b>${esc(gp??'–')}</b></div><div><p>Overall rank</p><b>${gr.rank?nf(gr.rank):'–'}</b></div></div>`;
  el.innerHTML=`<div class="sq"><div class="pc">${top}<div class="pitch" role="img" aria-label="Susunan pemain GW${esc(s.gw)}, formasi ${form}">${MK}${rows.map(r=>`<div class="prw">${r.map(p=>tok(p)).join('')}</div>`).join('')}</div><div class="bench"><h4>Substitutes</h4><div class="prw">${(()=>{let n=0;return bn.map(p=>tok(p,p.pos===1?'GKP':(++n)+'. '+PS[p.pos]))})().join('')}</div></div></div><div class="side num">${info.map(([a,b])=>`<div class="kc"><p>${a}</p><div class="v">${b}</div></div>`).join('')}</div></div>`;
 };
 

@@ -1,6 +1,6 @@
 // Mengambil data FPL terbaru untuk manajer 517434 dan menyimpannya ke data.json.
 // Dijalankan manual lewat GitHub Actions (workflow "Update data FPL") atau: node scripts/update-data.mjs
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const ID = 517434;
 const BASE = 'https://fantasy.premierleague.com/api';
@@ -21,10 +21,19 @@ const avg = new Map(boot.events.map(e => [e.id, e.average_entry_score]));
 let squad = null;
 const gw = entry.current_event;
 if (gw) {
-  const [picks, live] = await Promise.all([get(`/entry/${ID}/event/${gw}/picks/`), get(`/event/${gw}/live/`)]);
+  const [picks, live, fixtures] = await Promise.all([
+    get(`/entry/${ID}/event/${gw}/picks/`), get(`/event/${gw}/live/`), get(`/fixtures/?event=${gw}`),
+  ]);
   const el = new Map(boot.elements.map(e => [e.id, e]));
   const tm = new Map(boot.teams.map(t => [t.id, t.short_name]));
   const lp = new Map(live.elements.map(e => [e.id, e.stats.total_points]));
+  // Jadwal lawan per tim, misalnya "EVE (H)"; tim dengan double gameweek punya dua laga
+  const fx = new Map();
+  for (const f of fixtures) {
+    for (const [me, opp, ha] of [[f.team_h, f.team_a, 'H'], [f.team_a, f.team_h, 'A']]) {
+      fx.set(me, [...(fx.get(me) || []), `${tm.get(opp)} (${ha})`]);
+    }
+  }
   squad = {
     gw,
     chip: picks.active_chip,
@@ -34,10 +43,17 @@ if (gw) {
         name: e.web_name || '?', team: tm.get(e.team) || '', pos: e.element_type,
         slot: p.position, bench: p.position > 11, mult: p.multiplier,
         cap: p.is_captain, vc: p.is_vice_captain, pts: lp.get(p.element) ?? 0,
+        fix: (fx.get(e.team) || []).join(', '),
       };
     }),
   };
 }
+
+// Skuad yang diisi manual untuk gameweek yang belum dibuka FPL tetap dipakai sampai deadline-nya lewat
+try {
+  const old = JSON.parse(readFileSync('data.json', 'utf8'));
+  if (old.squad && old.squad.manual && (!squad || old.squad.gw > squad.gw)) squad = old.squad;
+} catch {}
 
 const data = {
   team: entry.name,
