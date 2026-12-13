@@ -90,6 +90,7 @@ h1{font-size:clamp(38px,5.6vw,66px);font-weight:800;margin-top:18px}
 .hb{flex:1;display:flex;align-items:flex-end;gap:4px;min-height:170px;margin-top:12px;border-bottom:1px solid var(--line)}
 .hb i{flex:1;background:var(--bar);border-radius:5px 5px 0 0;min-height:3px}
 .hb i.hi{background:var(--red)}
+.hb i.up{background:var(--brand)}
 .hx{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-top:6px}
 .hph{flex:1;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;min-height:170px}
 .up{color:var(--up)!important}.dn{color:var(--dn)!important}
@@ -115,6 +116,13 @@ h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
 .fig .gl{stroke:var(--line)}
 .fig .b{fill:var(--bar)}
 .fig .b.hi{fill:var(--red)}
+.fig .b.up{fill:var(--brand)}
+.fig .vl{font-size:12px;font-weight:700;fill:var(--ink)}
+.fig .cp rect{fill:var(--navy)}
+.fig .cp text{fill:#fff;font-size:10px;font-weight:800;letter-spacing:.04em}
+.cstat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cstat span{font-size:13px;font-weight:600;color:var(--mute);background:var(--alt);border-radius:999px;padding:5px 12px}
+.cstat b{color:var(--ink)}
 .fig .cl{fill:var(--ink);font-weight:700}
 .fig .avg{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 5;opacity:.65}
 .fig .ln{fill:none;stroke:var(--brand);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
@@ -264,7 +272,7 @@ footer .logo{color:#fff}
      <div class="tile"><p>Latest GW points</p><div class="v">–</div><div class="d"></div></div>
     </div>
     <div class="wc">
-     <p>Points per gameweek, 2026/27</p>
+     <p>Gameweek points, 2026/27</p>
      <div class="hph" id="hb">Memuat grafik…</div>
      <div class="hx" id="hx"></div>
     </div>
@@ -282,12 +290,13 @@ footer .logo{color:#fff}
   <div class="kpis num" id="kpis"><div class="empty">Memuat angka…</div></div>
   <div class="panel" id="chartP" hidden>
    <div class="ph">
-    <h3 id="cH">Points per gameweek</h3>
+    <h3 id="cH">Gameweek points vs FPL average</h3>
     <div class="seg" role="tablist" aria-label="Chart type">
      <button type="button" role="tab" aria-selected="true" data-m="pts">Points</button>
      <button type="button" role="tab" aria-selected="false" data-m="rank">Overall rank</button>
     </div>
    </div>
+   <div class="cstat num" id="cStat"></div>
    <div class="fig" id="fig"><svg id="chart"></svg><div class="tip" id="tip"></div></div>
    <p class="legend" id="cLeg"></p>
   </div>
@@ -444,7 +453,7 @@ const hero=d=>{
  ];
  $('tiles').innerHTML=t.map(([a,b,c])=>`<div class="tile"><p>${a}</p><div class="v">${b}</div><div class="d">${c}</div></div>`).join('');
  const mx=Math.max(...g.map(x=>x.pts),1),hb=$('hb');
- hb.className='hb';hb.innerHTML=g.map(x=>`<i class="${x===best?'hi':''}" style="height:${(x.pts/mx*100).toFixed(1)}%" title="GW${esc(x.gw)}: ${esc(x.pts)} pts"></i>`).join('');
+ hb.className='hb';hb.innerHTML=g.map(x=>`<i class="${x===best?'hi':x.avg!=null&&x.pts>=x.avg?'up':''}" style="height:${(x.pts/mx*100).toFixed(1)}%" title="GW${esc(x.gw)}: ${esc(x.pts)} pts"></i>`).join('');
  $('hx').innerHTML=`<span>GW${esc(g[0].gw)}</span><span>GW${esc(last.gw)}</span>`;
 };
 
@@ -462,13 +471,15 @@ const drawChart=()=>{
  (D.chips||[]).forEach(c=>chip[c.gw]=CH[c.name]||c.name);
  let o='',y;
  if(mode==='pts'){
-  const top=Math.ceil(Math.max(10,...g.map(x=>Math.max(x.pts,x.avg||0)))/20)*20;y=v=>m.t+ih-v/top*ih;
+  const top=Math.ceil(Math.max(10,...g.map(x=>Math.max(x.pts,x.avg||0)))*1.18/20)*20;y=v=>m.t+ih-v/top*ih;
   for(let i=0;i<=4;i++){const v=top/4*i;o+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${Math.round(v)}</text>`}
-  const best=bestOf(g),w=Math.max(3,bw*.64);
-  o+=`<g class="${first?'grow':''}">`+g.map((x,i)=>{const cx=m.l+bw*(i+.5);return `<rect class="b${x===best?' hi':''}" x="${cx-w/2}" y="${y(x.pts)}" width="${w}" height="${Math.max(0,m.t+ih-y(x.pts))}" rx="${Math.min(5,w/3)}"/>`}).join('')+'</g>';
-  g.forEach((x,i)=>{if(chip[x.gw])o+=`<text class="cl" x="${m.l+bw*(i+.5)}" y="${y(x.pts)-8}" text-anchor="middle">${esc(chip[x.gw])}</text>`});
+  const best=bestOf(g),w=Math.max(3,bw*.64),lab=bw>=22;
+  o+=`<g class="${first?'grow':''}">`+g.map((x,i)=>{const cx=m.l+bw*(i+.5),c=x===best?' hi':x.avg!=null&&x.pts>=x.avg?' up':'';return `<rect class="b${c}" x="${cx-w/2}" y="${y(x.pts)}" width="${w}" height="${Math.max(0,m.t+ih-y(x.pts))}" rx="${Math.min(5,w/3)}"/>`}).join('')+'</g>';
   let p='';g.forEach((x,i)=>{if(x.avg!=null)p+=(p?'L':'M')+(m.l+bw*(i+.5)).toFixed(1)+' '+y(x.avg).toFixed(1)});
   if(p)o+=`<path class="avg" d="${p}"/>`;
+  g.forEach((x,i)=>{const cx=m.l+bw*(i+.5);let ty=y(x.pts)-6;
+   if(lab){o+=`<text class="vl" x="${cx}" y="${ty}" text-anchor="middle">${x.pts}</text>`;ty-=16}
+   if(chip[x.gw]){const cw=24;o+=`<g class="cp"><rect x="${cx-cw/2}" y="${ty-13}" width="${cw}" height="16" rx="8"/><text x="${cx}" y="${ty-1.5}" text-anchor="middle">${esc(chip[x.gw])}</text></g>`}});
   first=false;
  }else{
   const rs=g.filter(x=>x.rank);
@@ -490,16 +501,20 @@ const roC=new ResizeObserver(drawChart);roC.observe(cs);
 const showTip=e=>{
  if(!D||!G)return;const r=cs.getBoundingClientRect(),i=Math.max(0,Math.min(G.n-1,Math.floor((e.clientX-r.left-G.m.l)/G.bw))),x=D.gws[i];
  const ch=(D.chips||[]).find(c=>c.gw===x.gw);
- tip.innerHTML=`<b>GW${esc(x.gw)}</b> · ${esc(x.pts)} pts`+(x.avg!=null?`<br>FPL average: ${esc(x.avg)}`:'')+(x.rank?`<br>Overall rank: ${nf(x.rank)}`:'')+(ch?`<br>Chip: ${esc(CHN[ch.name]||ch.name)}`:'');
+ const dv=x.avg!=null?x.pts-x.avg:null;
+ tip.innerHTML=`<b>GW${esc(x.gw)}</b> · ${esc(x.pts)} pts`+(x.avg!=null?`<br>FPL average: ${esc(x.avg)} (${dv>=0?'+':''}${dv})`:'')+(x.rank?`<br>Overall rank: ${nf(x.rank)}`:'')+(ch?`<br>Chip: ${esc(CHN[ch.name]||ch.name)}`:'');
  const cx=G.m.l+G.bw*(i+.5),tw=tip.offsetWidth;tip.style.left=Math.max(tw/2,Math.min(G.W-tw/2,cx))+'px';tip.classList.add('on');
  const h=$('hov');if(h){h.setAttribute('x',G.m.l+G.bw*i);h.setAttribute('opacity','1')}
 };
 fig.addEventListener('pointermove',showTip);fig.addEventListener('pointerdown',showTip);
 fig.addEventListener('pointerleave',()=>{tip.classList.remove('on');const h=$('hov');if(h)h.setAttribute('opacity','0')});
-const legend=()=>{$('cLeg').innerHTML=mode==='pts'?'<span><span class="sw"></span>Best GW</span><span><span class="sw g"></span>Points per GW</span><span><span class="sw d"></span>Average of all FPL managers</span><span>TC, BB, FH, WC: chips played</span>':'<span><span class="sw br"></span>Overall rank, higher is better (log scale)</span>'};
+const stats=()=>{const el=$('cStat');if(mode!=='pts'||!D){el.hidden=true;return}el.hidden=false;
+ const g=D.gws,a=g.filter(x=>x.avg!=null),up=a.filter(x=>x.pts>=x.avg).length,me=g.reduce((t,x)=>t+x.pts,0)/g.length,fa=a.length?a.reduce((t,x)=>t+x.avg,0)/a.length:null,f=v=>v.toFixed(1).replace('.',',');
+ el.innerHTML=`<span><b>${up} of ${a.length}</b> GWs above average</span><span>Your average <b>${f(me)}</b></span>`+(fa!=null?`<span>FPL average <b>${f(fa)}</b></span><span>Difference <b class="${me>=fa?'up':'dn'}">${me>=fa?'+':''}${f(me-fa)}</b> per GW</span>`:'')};
+const legend=()=>{stats();$('cLeg').innerHTML=mode==='pts'?'<span><span class="sw"></span>Best GW</span><span><span class="sw br"></span>Above FPL average</span><span><span class="sw g"></span>Below FPL average</span><span><span class="sw d"></span>Average of all FPL managers</span><span>TC, BB, FH, WC: chips played</span>':'<span><span class="sw br"></span>Overall rank, higher is better (log scale)</span>'};
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
  mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
- $('cH').textContent=mode==='pts'?'Points per gameweek':'Overall rank per gameweek';legend();drawChart();
+ $('cH').textContent=mode==='pts'?'Gameweek points vs FPL average':'Overall rank per gameweek';legend();drawChart();
 }));
 
 const MK=`<svg class="mk" viewBox="0 0 400 330" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><pattern id="stp" width="400" height="66" patternUnits="userSpaceOnUse"><rect width="400" height="33" fill="#34944b"/><rect y="33" width="400" height="33" fill="#2d8643"/></pattern></defs><rect x="-200" y="-40" width="800" height="420" fill="url(#stp)"/><g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2"><rect x="10" y="12" width="380" height="300"/><rect x="167" y="3" width="66" height="9"/><rect x="87" y="12" width="226" height="92"/><rect x="149" y="12" width="102" height="31"/><path d="M160 104A51 51 0 0 0 240 104"/><path d="M10 312H390"/><path d="M149 312A51 51 0 0 1 251 312"/></g><g fill="rgba(255,255,255,.75)"><circle cx="200" cy="74" r="2.5"/><circle cx="200" cy="312" r="3"/></g></svg>`;
@@ -519,7 +534,7 @@ const squad=d=>{
  const form=[2,3,4].map(t=>xi.filter(p=>p.pos===t).length).join('-');
  const gr=d.gws.find(x=>x.gw===s.gw)||{};
  const info=[['Captain',cap?esc(cap.name):'–'],['Vice-captain',vc?esc(vc.name):'–'],['Formation',form],played?['Bench points',gr.bench??'–']:['Chip',s.chip?esc(CHN[s.chip]||s.chip):'None']];
- const top=!played?`<div class="ptop num"><div><p>Captain</p><b>${cap?esc(cap.name):'–'}</b></div><div class="fp"><p>Points</p><b>0</b></div><div><p>Formation</p><b>${form}</b></div></div>`:`<div class="ptop num"><div><p>Average</p><b>${esc(gr.avg??'–')}</b></div><div class="fp"><p>Final Points</p><b>${esc(gp??'–')}</b></div><div><p>Overall rank</p><b>${gr.rank?nf(gr.rank):'–'}</b></div></div>`;
+ const top=!played?`<div class="ptop num"><div><p>Captain</p><b>${cap?esc(cap.name):'–'}</b></div><div class="fp"><p>Points</p><b>0</b></div><div><p>Formation</p><b>${form}</b></div></div>`:`<div class="ptop num"><div><p>Average</p><b>${esc(gr.avg??'–')}</b></div><div class="fp"><p>${gr.done===false?'Live Points':'Final Points'}</p><b>${esc(gp??'–')}</b></div><div><p>Overall rank</p><b>${gr.rank?nf(gr.rank):'–'}</b></div></div>`;
  el.innerHTML=`<div class="sq"><div class="pc">${top}<div class="pitch" role="img" aria-label="Susunan pemain GW${esc(s.gw)}, formasi ${form}">${MK}${rows.map(r=>`<div class="prw">${r.map(p=>tok(p)).join('')}</div>`).join('')}</div><div class="bench"><h4>Substitutes</h4><div class="prw">${(()=>{let n=0;return bn.map(p=>tok(p,p.pos===1?'GKP':(++n)+'. '+PS[p.pos]))})().join('')}</div></div></div><div class="side num">${info.map(([a,b])=>`<div class="kc"><p>${a}</p><div class="v">${b}</div></div>`).join('')}</div></div>`;
 };
 

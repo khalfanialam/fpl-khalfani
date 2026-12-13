@@ -17,6 +17,7 @@ const [entry, hist, boot] = await Promise.all([
   get('/bootstrap-static/'),
 ]);
 const avg = new Map(boot.events.map(e => [e.id, e.average_entry_score]));
+const done = new Map(boot.events.map(e => [e.id, Boolean(e.finished && e.data_checked)]));
 
 let squad = null;
 const gw = entry.current_event;
@@ -65,6 +66,7 @@ const data = {
   gws: (hist.current || []).map(g => ({
     gw: g.event, pts: g.points, total: g.total_points, rank: g.overall_rank,
     hit: g.event_transfers_cost, bench: g.points_on_bench, avg: avg.get(g.event) ?? null,
+    done: done.get(g.event) ?? true,
   })),
   chips: (hist.chips || []).map(c => ({ name: c.name, gw: c.event })),
   past: (hist.past || []).map(p => ({ season: p.season_name, pts: p.total_points, rank: p.rank })),
