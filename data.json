@@ -1,10 +1,10 @@
 {
  "team": "Digigit dan diCUNHA",
- "overallPoints": 882,
- "overallRank": 181552,
- "gwPoints": 61,
- "currentEvent": 14,
- "totalPlayers": 11408229,
+ "overallPoints": 912,
+ "overallRank": 152463,
+ "gwPoints": 30,
+ "currentEvent": 15,
+ "totalPlayers": 11412546,
  "gws": [
   {
    "gw": 1,
@@ -131,6 +131,15 @@
    "hit": 0,
    "bench": 12,
    "avg": 48
+  },
+  {
+   "gw": 15,
+   "pts": 30,
+   "total": 912,
+   "rank": 152351,
+   "hit": 0,
+   "bench": 10,
+   "avg": 23
   }
  ],
  "chips": [
@@ -157,7 +166,6 @@
  "squad": {
   "gw": 15,
   "chip": null,
-  "manual": true,
   "players": [
    {
     "name": "Verbruggen",
@@ -168,7 +176,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 0,
     "fix": "EVE (H)"
    },
    {
@@ -180,7 +188,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 0,
     "fix": "HUL (A)"
    },
    {
@@ -192,7 +200,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 0,
     "fix": "EVE (H)"
    },
    {
@@ -204,7 +212,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 9,
     "fix": "IPS (A)"
    },
    {
@@ -216,7 +224,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 0,
     "fix": "CRY (A)"
    },
    {
@@ -228,7 +236,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 0,
     "fix": "COV (A)"
    },
    {
@@ -240,7 +248,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 7,
     "fix": "MCI (A)"
    },
    {
@@ -252,7 +260,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 0,
     "fix": "BOU (H)"
    },
    {
@@ -264,7 +272,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 0,
     "fix": "EVE (H)"
    },
    {
@@ -276,7 +284,7 @@
     "mult": 1,
     "cap": false,
     "vc": true,
-    "pts": null,
+    "pts": 2,
     "fix": "LEE (H)"
    },
    {
@@ -288,7 +296,7 @@
     "mult": 2,
     "cap": true,
     "vc": false,
-    "pts": null,
+    "pts": 6,
     "fix": "CHE (H)"
    },
    {
@@ -300,7 +308,7 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 0,
     "fix": "HUL (A)"
    },
    {
@@ -312,7 +320,7 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 2,
     "fix": "LIV (A)"
    },
    {
@@ -324,7 +332,7 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 8,
     "fix": "LIV (A)"
    },
    {
@@ -336,10 +344,10 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": null,
+    "pts": 0,
     "fix": "AVL (H)"
    }
   ]
  },
- "updated": "2026-12-12T13:15:16.808Z"
+ "updated": "2026-12-13T09:57:38.696Z"
 }
