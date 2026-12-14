@@ -1,10 +1,10 @@
 {
  "team": "Digigit dan diCUNHA",
- "overallPoints": 912,
- "overallRank": 152463,
- "gwPoints": 30,
+ "overallPoints": 961,
+ "overallRank": 85212,
+ "gwPoints": 79,
  "currentEvent": 15,
- "totalPlayers": 11412546,
+ "totalPlayers": 11418151,
  "gws": [
   {
    "gw": 1,
@@ -148,12 +148,12 @@
   },
   {
    "gw": 15,
-   "pts": 30,
-   "total": 912,
-   "rank": 152351,
+   "pts": 80,
+   "total": 962,
+   "rank": 81264,
    "hit": 0,
-   "bench": 10,
-   "avg": 23,
+   "bench": 8,
+   "avg": 50,
    "done": false
   }
  ],
@@ -191,7 +191,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 0,
+    "pts": 2,
     "fix": "EVE (H)"
    },
    {
@@ -215,7 +215,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 0,
+    "pts": 4,
     "fix": "EVE (H)"
    },
    {
@@ -239,7 +239,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 0,
+    "pts": 6,
     "fix": "CRY (A)"
    },
    {
@@ -251,7 +251,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 0,
+    "pts": 11,
     "fix": "COV (A)"
    },
    {
@@ -275,7 +275,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 0,
+    "pts": 15,
     "fix": "BOU (H)"
    },
    {
@@ -287,7 +287,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 0,
+    "pts": 11,
     "fix": "EVE (H)"
    },
    {
@@ -359,10 +359,10 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 0,
+    "pts": -2,
     "fix": "AVL (H)"
    }
   ]
  },
- "updated": "2026-12-13T09:58:32.697Z"
+ "updated": "2026-12-14T03:39:33.722Z"
 }
