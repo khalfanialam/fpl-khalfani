@@ -56,6 +56,19 @@ try {
   if (old.squad && old.squad.manual && (!squad || old.squad.gw > squad.gw)) squad = old.squad;
 } catch {}
 
+const gws = (hist.current || []).map(g => ({
+  gw: g.event, pts: g.points, total: g.total_points, rank: g.overall_rank,
+  hit: g.event_transfers_cost, bench: g.points_on_bench, avg: avg.get(g.event) ?? null,
+  done: done.get(g.event) ?? true,
+}));
+// Riwayat FPL kadang tertinggal saat gameweek berjalan: pakai angka langsung dari profil manajer
+const cur = gws.find(g => g.gw === gw);
+if (cur) {
+  cur.pts = entry.summary_event_points ?? cur.pts;
+  cur.total = entry.summary_overall_points ?? cur.total;
+  cur.rank = entry.summary_overall_rank ?? cur.rank;
+}
+
 const data = {
   team: entry.name,
   overallPoints: entry.summary_overall_points,
@@ -63,11 +76,7 @@ const data = {
   gwPoints: entry.summary_event_points,
   currentEvent: gw,
   totalPlayers: boot.total_players,
-  gws: (hist.current || []).map(g => ({
-    gw: g.event, pts: g.points, total: g.total_points, rank: g.overall_rank,
-    hit: g.event_transfers_cost, bench: g.points_on_bench, avg: avg.get(g.event) ?? null,
-    done: done.get(g.event) ?? true,
-  })),
+  gws,
   chips: (hist.chips || []).map(c => ({ name: c.name, gw: c.event })),
   past: (hist.past || []).map(p => ({ season: p.season_name, pts: p.total_points, rank: p.rank })),
   squad,
