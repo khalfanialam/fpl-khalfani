@@ -1,10 +1,10 @@
 {
  "team": "Digigit dan diCUNHA",
- "overallPoints": 961,
- "overallRank": 85212,
- "gwPoints": 79,
- "currentEvent": 15,
- "totalPlayers": 11418151,
+ "overallPoints": 1055,
+ "overallRank": 71038,
+ "gwPoints": 86,
+ "currentEvent": 16,
+ "totalPlayers": 11457346,
  "gws": [
   {
    "gw": 1,
@@ -148,12 +148,22 @@
   },
   {
    "gw": 15,
-   "pts": 80,
-   "total": 962,
-   "rank": 81264,
+   "pts": 87,
+   "total": 969,
+   "rank": 71820,
    "hit": 0,
-   "bench": 8,
-   "avg": 50,
+   "bench": 0,
+   "avg": 55,
+   "done": true
+  },
+  {
+   "gw": 16,
+   "pts": 55,
+   "total": 969,
+   "rank": 71820,
+   "hit": 0,
+   "bench": 11,
+   "avg": 38,
    "done": false
   }
  ],
@@ -179,7 +189,7 @@
   }
  ],
  "squad": {
-  "gw": 15,
+  "gw": 16,
   "chip": null,
   "players": [
    {
@@ -191,20 +201,20 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 2,
-    "fix": "EVE (H)"
+    "pts": 8,
+    "fix": "IPS (H)"
    },
    {
-    "name": "Van Hecke",
-    "team": "TOT",
+    "name": "Silva",
+    "team": "BOU",
     "pos": 2,
     "slot": 2,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 0,
-    "fix": "HUL (A)"
+    "pts": 10,
+    "fix": "COV (H)"
    },
    {
     "name": "Vuskovic",
@@ -215,80 +225,80 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 4,
-    "fix": "EVE (H)"
+    "pts": 6,
+    "fix": "IPS (H)"
    },
    {
-    "name": "Hall",
-    "team": "NEW",
+    "name": "Muharemović",
+    "team": "LEE",
     "pos": 2,
     "slot": 4,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 9,
-    "fix": "IPS (A)"
+    "pts": 6,
+    "fix": "FUL (H)"
    },
    {
-    "name": "Mbeumo",
-    "team": "MUN",
+    "name": "Manzambi",
+    "team": "AVL",
     "pos": 3,
     "slot": 5,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 6,
-    "fix": "CRY (A)"
+    "pts": 0,
+    "fix": "CHE (A)"
    },
    {
-    "name": "Manzambi",
-    "team": "AVL",
+    "name": "Palmer",
+    "team": "CHE",
     "pos": 3,
     "slot": 6,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 11,
-    "fix": "COV (A)"
+    "pts": 0,
+    "fix": "AVL (H)"
    },
    {
-    "name": "Palmer",
-    "team": "CHE",
+    "name": "Ødegaard",
+    "team": "ARS",
     "pos": 3,
     "slot": 7,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 7,
-    "fix": "MCI (A)"
+    "pts": 1,
+    "fix": "MUN (H)"
    },
    {
-    "name": "Ødegaard",
-    "team": "ARS",
+    "name": "Gomez",
+    "team": "BHA",
     "pos": 3,
     "slot": 8,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 15,
-    "fix": "BOU (H)"
+    "pts": 16,
+    "fix": "IPS (H)"
    },
    {
-    "name": "Gomez",
-    "team": "BHA",
-    "pos": 3,
+    "name": "Calvert-Lewin",
+    "team": "LEE",
+    "pos": 4,
     "slot": 9,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
     "pts": 11,
-    "fix": "EVE (H)"
+    "fix": "FUL (H)"
    },
    {
     "name": "Isak",
@@ -300,7 +310,7 @@
     "cap": false,
     "vc": true,
     "pts": 2,
-    "fix": "LEE (H)"
+    "fix": "TOT (H)"
    },
    {
     "name": "Haaland",
@@ -311,8 +321,8 @@
     "mult": 2,
     "cap": true,
     "vc": false,
-    "pts": 6,
-    "fix": "CHE (H)"
+    "pts": 13,
+    "fix": "HUL (H)"
    },
    {
     "name": "Kinsky",
@@ -323,32 +333,32 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 0,
-    "fix": "HUL (A)"
+    "pts": 2,
+    "fix": "LIV (A)"
    },
    {
-    "name": "Calvert-Lewin",
-    "team": "LEE",
-    "pos": 4,
+    "name": "Mbeumo",
+    "team": "MUN",
+    "pos": 3,
     "slot": 13,
     "bench": true,
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 2,
-    "fix": "LIV (A)"
+    "pts": 1,
+    "fix": "ARS (A)"
    },
    {
-    "name": "Muharemović",
-    "team": "LEE",
+    "name": "Hall",
+    "team": "NEW",
     "pos": 2,
     "slot": 14,
     "bench": true,
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 8,
-    "fix": "LIV (A)"
+    "pts": 7,
+    "fix": "BRE (A)"
    },
    {
     "name": "van Ewijk",
@@ -359,10 +369,10 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": -2,
-    "fix": "AVL (H)"
+    "pts": 2,
+    "fix": "BOU (A)"
    }
   ]
  },
- "updated": "2026-12-14T03:39:33.722Z"
+ "updated": "2026-12-20T17:21:52.296Z"
 }
