@@ -1,10 +1,10 @@
 {
  "team": "Digigit dan diCUNHA",
- "overallPoints": 1055,
- "overallRank": 71038,
- "gwPoints": 86,
+ "overallPoints": 1068,
+ "overallRank": 43178,
+ "gwPoints": 99,
  "currentEvent": 16,
- "totalPlayers": 11457346,
+ "totalPlayers": 11464524,
  "gws": [
   {
    "gw": 1,
@@ -158,12 +158,12 @@
   },
   {
    "gw": 16,
-   "pts": 86,
-   "total": 1055,
-   "rank": 71038,
+   "pts": 99,
+   "total": 1068,
+   "rank": 43178,
    "hit": 0,
-   "bench": 11,
-   "avg": 38,
+   "bench": 13,
+   "avg": 65,
    "done": false
   }
  ],
@@ -249,7 +249,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 0,
+    "pts": 11,
     "fix": "CHE (A)"
    },
    {
@@ -261,7 +261,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 0,
+    "pts": 1,
     "fix": "AVL (H)"
    },
    {
@@ -273,7 +273,7 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 1,
+    "pts": 2,
     "fix": "MUN (H)"
    },
    {
@@ -345,7 +345,7 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 1,
+    "pts": 2,
     "fix": "ARS (A)"
    },
    {
@@ -374,5 +374,5 @@
    }
   ]
  },
- "updated": "2026-12-20T17:22:36.485Z"
+ "updated": "2026-12-22T03:13:44.848Z"
 }
