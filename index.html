@@ -309,12 +309,12 @@ footer .logo{color:#fff}
 
 <section class="sec" id="momen">
  <div class="wrap">
-  <div class="sh"><div><h2>Momen yang dikenang</h2><p class="sub">Keputusan dan pemain yang menentukan musim ini.</p></div></div>
+  <div class="sh"><div><h2>Momen yang Dikenang</h2><p class="sub">Tiga cerita yang membentuk musim 2026/27 sejauh ini: satu ledakan poin, satu keputusan berani, dan satu pemain andalan.</p></div></div>
   <div class="mom" id="mom"></div>
   <div class="xp" id="konten">
    <div>
-    <h3>Konten terbaru di X</h3>
-    <p>Momen terbaru yang saya bagikan di X, mulai dari recap gameweek, pilihan kapten menjelang deadline, sampai cerita di balik setiap transfer.</p>
+    <h3>Konten Terbaru di X</h3>
+    <p>Ikuti cerita musim ini langsung dari X: recap setiap gameweek, pilihan kapten menjelang deadline, dan alasan di balik setiap transfer.</p>
     <a class="btn x" href="https://x.com/FPLKhalfani"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>Ikuti di X</a>
    </div>
    <div class="posts" id="posts"></div>
@@ -418,9 +418,9 @@ const moments=d=>{
  const sq=d&&d.squad&&d.squad.players||[],hl=sq.find(p=>/haaland/i.test(p.name));
  const hp=hl&&hl.pts!=null?(hl.mult>1?hl.pts*hl.mult:hl.pts):null;
  const mom=[
-  {bg:'#da291c',fg:'#fff',kit:kitSvg('MUN',0,8),big:g2?String(g2.pts):'GW2',bl:g2?'poin di GW2':'Bruno meledak',k:b2?'GW terbaik musim ini':'Momen Bruno',h:'Bruno Fernandes meledak di GW2',p:g2&&!b2?`Ledakan awal musim yang sempat jadi rekor. Kini rekor dipegang GW${best.gw} dengan ${best.pts} poin.`:'Gameweek dengan poin tertinggi musim 2026/27 sejauh ini, dimotori Bruno Fernandes.'},
-  {bg:'#0c1f4a',fg:'#fff',kit:kitSvg('MCI',0,9),big:'Triple Captain',sm:1,bl:gt?`${gt.pts} poin di GW${tg}`:`GW${tg}`,k:'Chip Triple Captain',h:`Haaland jadi Triple Captain di GW${tg}`,p:'Keputusan berani: ban kapten tiga kali lipat untuk mesin gol Manchester City.'},
-  {bg:'#6cabdd',fg:'#0b1328',kit:kitSvg('MCI',0,9),big:hp!=null?String(hp):'No. 9',bl:hp!=null?`poin GW${d.squad.gw}${hl.cap?' sebagai kapten':''}`:'Manchester City',k:'Pemain andalan',h:'Erling Haaland',p:'Pilar tim saya untuk saat ini, nama pertama di daftar skuad.'}
+  {bg:'#da291c',fg:'#fff',kit:kitSvg('MUN',0,8),big:g2?String(g2.pts):'GW2',bl:g2?'poin di GW2':'Awal musim',k:b2?'GW terbaik musim ini':'Awal musim yang meledak',h:'Bruno Fernandes membuat GW2 meledak',p:!g2?'Gameweek dengan poin tertinggi saya di awal musim 2026/27, dengan Bruno Fernandes sebagai motor utamanya.':b2?`${g2.pts} poin dalam satu gameweek, skor tertinggi saya musim ini. Bruno Fernandes menjadi motor utamanya.`:`Sempat menjadi rekor musim ini, sebelum dilampaui GW${best.gw} dengan ${best.pts} poin.`},
+  {bg:'#0c1f4a',fg:'#fff',kit:kitSvg('MCI',0,9),big:'Triple Captain',sm:1,bl:gt?`${gt.pts} poin di GW${tg}`:`GW${tg}`,k:'Chip Triple Captain',h:`Ban Triple Captain untuk Haaland di GW${tg}`,p:gt?`Keputusan berani: ban kapten tiga kali lipat untuk mesin gol Manchester City, dan GW${tg} ditutup dengan ${gt.pts} poin.`:'Keputusan berani: ban kapten tiga kali lipat untuk mesin gol Manchester City.'},
+  {bg:'#6cabdd',fg:'#0b1328',kit:kitSvg('MCI',0,9),big:hp!=null?String(hp):'No. 9',bl:hp!=null?`poin GW${d.squad.gw}${hl.cap?' sebagai kapten':''}`:'Manchester City',k:'Pemain andalan',h:'Erling Haaland',p:'Nama pertama di daftar skuad saya setiap pekan, sekaligus tumpuan utama untuk ban kapten.'}
  ];
  $('mom').innerHTML=mom.map(m=>`<article class="mc"><div class="mv" style="background:${m.bg};color:${m.fg}"><span class="bg${m.sm?' sm':''} num">${esc(m.big)}</span><span class="bl2">${esc(m.bl)}</span>${m.kit}</div><div class="mbd"><p class="k">${esc(m.k)}</p><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p></div></article>`).join('');
 };
