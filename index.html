@@ -81,12 +81,23 @@ h1{font-size:clamp(36px,4.8vw,58px);font-weight:800;margin-top:0}
 .tile .d{font-size:13px;font-weight:600;color:var(--mute);margin-top:2px;min-height:1.6em}
 .wc{padding:18px 20px 16px;display:flex;flex-direction:column}
 .wc p{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
-.hb{flex:1;display:flex;align-items:flex-end;gap:4px;min-height:170px;margin-top:12px;border-bottom:1px solid var(--line)}
-.hb i{flex:1;background:var(--bar);border-radius:5px 5px 0 0;min-height:3px}
-.hb i.hi{background:var(--red)}
-.hb i.up{background:var(--brand)}
+.whd{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.hlg{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mute)}
+.hlg i{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--brand)}
+.hlg i.d{background:none;border-top:2px dashed var(--mute);height:0;margin-left:8px}
+.hc{flex:1;position:relative;min-height:180px;margin-top:10px}
+.hc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hc .hl{fill:none;stroke:var(--brand);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.hc .ha{stroke:none}
+.hc .hv{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 4;opacity:.8}
+.hc .hd{fill:var(--card);stroke:var(--brand);stroke-width:2}
+.hc .hpl rect{fill:var(--red)}
+.hc .hpl.l rect{fill:var(--ink)}
+.hc .hpl text{font-size:12px;font-weight:800;fill:#fff}
+.hc .hpl.l text{fill:var(--bg)}
+.hc .gl{stroke:var(--line)}
 .hx{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-top:6px}
-.hph{flex:1;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;min-height:170px}
+.hc .hph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center}
 .up{color:var(--up)!important}.dn{color:var(--dn)!important}
 .sec{padding-block:clamp(56px,8vw,104px)}
 .sec.alt{background:var(--alt)}
@@ -257,12 +268,12 @@ footer .logo{color:#fff}
     <div class="tiles num" id="tiles">
      <div class="tile"><p>Finish 2025/26</p><div class="v">Top 6% 🌍</div><div class="d">Worldwide</div></div>
      <div class="tile"><p>Points 2025/26</p><div class="v">2.218</div><div class="d">Debut season</div></div>
-     <div class="tile"><p>Overall rank</p><div class="v">–</div><div class="d"></div></div>
-     <div class="tile"><p>Latest GW points</p><div class="v">–</div><div class="d"></div></div>
+     <div class="tile"><p>Overall Rank</p><div class="v">–</div><div class="d"></div></div>
+     <div class="tile"><p>Latest GW Points</p><div class="v">–</div><div class="d"></div></div>
     </div>
     <div class="wc">
-     <p>Gameweek points, 2026/27</p>
-     <div class="hph" id="hb">Memuat grafik…</div>
+     <div class="whd"><p>Gameweek Points, 2026/27</p><span class="hlg"><i></i>My Points<i class="d"></i>FPL Average</span></div>
+     <div class="hc" id="hb"><span class="hph">Memuat grafik…</span></div>
      <div class="hx" id="hx"></div>
     </div>
    </div>
@@ -279,10 +290,10 @@ footer .logo{color:#fff}
   <div class="kpis num" id="kpis"><div class="empty">Memuat angka…</div></div>
   <div class="panel" id="chartP" hidden>
    <div class="ph">
-    <h3 id="cH">Gameweek points vs FPL average</h3>
+    <h3 id="cH">Gameweek Points vs FPL Average</h3>
     <div class="seg" role="tablist" aria-label="Chart type">
      <button type="button" role="tab" aria-selected="true" data-m="pts">Points</button>
-     <button type="button" role="tab" aria-selected="false" data-m="rank">Overall rank</button>
+     <button type="button" role="tab" aria-selected="false" data-m="rank">Overall Rank</button>
     </div>
    </div>
    <div class="cstat num" id="cStat"></div>
@@ -435,21 +446,45 @@ const hero=d=>{
  const mv=prev&&last.rank&&prev.rank?prev.rank-last.rank:0;
  const dl=last.avg!=null?last.pts-last.avg:null;
  const t=[
-  ['Overall rank',nf(d.overallRank),mv?`<span class="${mv>0?'up':'dn'}">${mv>0?'▲':'▼'} ${nf(Math.abs(mv))} since last GW</span>`:''],
-  ['World ranking 🌍',pct==null?'–':pctTxt(pct),d.totalPlayers?`of ${sr(d.totalPlayers)} managers`:''],
-  ['Total points',nf(d.overallPoints),''],
-  ['GW'+last.gw+' points',esc(last.pts),dl==null?'':`<span class="${dl>=0?'up':'dn'}">${dl>=0?'+':''}${dl} vs average</span>`]
+  ['Overall Rank',nf(d.overallRank),mv?`<span class="${mv>0?'up':'dn'}">${mv>0?'▲':'▼'} ${nf(Math.abs(mv))} places ${mv>0?'up':'down'} from GW${prev.gw}</span>`:''],
+  ['World Ranking 🌍',pct==null?'–':pctTxt(pct),d.totalPlayers?`of ${sr(d.totalPlayers)} managers`:''],
+  ['Total Points',nf(d.overallPoints),''],
+  ['GW'+last.gw+' Points',esc(last.pts),dl==null?'':`<span class="${dl>=0?'up':'dn'}">${dl>=0?'+'+dl+' above':Math.abs(dl)+' below'} FPL average</span>`]
  ];
  $('tiles').innerHTML=t.map(([a,b,c])=>`<div class="tile"><p>${a}</p><div class="v">${b}</div><div class="d">${c}</div></div>`).join('');
- const mx=Math.max(...g.map(x=>x.pts),1),hb=$('hb');
- hb.className='hb';hb.innerHTML=g.map(x=>`<i class="${x===best?'hi':x.avg!=null&&x.pts>=x.avg?'up':''}" style="height:${(x.pts/mx*100).toFixed(1)}%" title="GW${esc(x.gw)}: ${esc(x.pts)} pts"></i>`).join('');
- $('hx').innerHTML=`<span>GW${esc(g[0].gw)}</span><span>GW${esc(last.gw)}</span>`;
+ drawHero();
 };
 
+const drawHero=()=>{
+ if(!D)return;const el=$('hb'),g=D.gws,W=el.clientWidth,H=el.clientHeight;if(!W||!H||!g.length)return;
+ const n=g.length,best=bestOf(g),last=g[n-1],m={l:4,r:4,t:34,b:4};
+ const top=Math.max(10,...g.map(x=>Math.max(x.pts,x.avg||0)))*1.04;
+ const X=i=>n>1?m.l+i*(W-m.l-m.r)/(n-1):W/2,Y=v=>m.t+(1-v/top)*(H-m.t-m.b),base=H-m.b;
+ const P=g.map((x,i)=>[X(i),Y(x.pts)]);
+ // kurva halus (Catmull-Rom ke Bezier), dibatasi agar tidak turun di bawah garis dasar
+ let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+ for(let i=0;i<n-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2,k=6;
+  const c1=[p1[0]+(p2[0]-p0[0])/k,Math.min(base,p1[1]+(p2[1]-p0[1])/k)],c2=[p2[0]-(p3[0]-p1[0])/k,Math.min(base,p2[1]-(p3[1]-p1[1])/k)];
+  d+=`C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+ let av='';g.forEach((x,i)=>{if(x.avg!=null)av+=(av?'L':'M')+X(i).toFixed(1)+' '+Y(x.avg).toFixed(1)});
+ const pill=(x,y,t,cl)=>{const w=t.length*7.4+16,cx=Math.max(w/2,Math.min(W-w/2,x));return `<g class="hpl ${cl}"><rect x="${cx-w/2}" y="${y-30}" width="${w}" height="22" rx="11"/><text x="${cx}" y="${y-15}" text-anchor="middle">${esc(t)}</text></g>`};
+ let o=`<defs><linearGradient id="hgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--brand);stop-opacity:.42"/><stop offset="1" style="stop-color:var(--brand);stop-opacity:0"/></linearGradient></defs>`;
+ o+=`<line class="gl" x1="0" x2="${W}" y1="${base}" y2="${base}"/>`;
+ o+=`<path class="ha" fill="url(#hgr)" d="${d}L${P[n-1][0].toFixed(1)} ${base}L${P[0][0].toFixed(1)} ${base}Z"/>`;
+ if(av)o+=`<path class="hv" d="${av}"/>`;
+ o+=`<path class="hl" d="${d}"/>`;
+ g.forEach((x,i)=>{if(x!==best&&x!==last)o+=`<circle class="hd" cx="${P[i][0]}" cy="${P[i][1]}" r="3.5"><title>GW${esc(x.gw)}: ${esc(x.pts)} pts</title></circle>`});
+ const bi=g.indexOf(best);
+ o+=`<circle cx="${P[bi][0]}" cy="${P[bi][1]}" r="6.5" fill="#cf142b" stroke="var(--card)" stroke-width="3"><title>Best GW</title></circle>`+pill(P[bi][0],P[bi][1],`${best.pts} · GW${best.gw}`,'');
+ if(last!==best)o+=`<circle cx="${P[n-1][0]}" cy="${P[n-1][1]}" r="6.5" fill="var(--brand)" stroke="var(--card)" stroke-width="3"/>`+pill(P[n-1][0],P[n-1][1],`${last.pts} · GW${last.gw}`,'l');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik poin per gameweek. Terbaik GW${best.gw} dengan ${best.pts} poin, terakhir GW${last.gw} dengan ${last.pts} poin.">${o}</svg>`;
+ $('hx').innerHTML=`<span>GW${esc(g[0].gw)}</span><span>GW${esc(last.gw)}</span>`;
+};
+new ResizeObserver(drawHero).observe($('hb'));
 const kpis=d=>{
  const g=d.gws,best=bestOf(g),worst=g.reduce((a,b)=>b.pts<a.pts?b:a);
  const avgPts=g.reduce((a,x)=>a+x.pts,0)/g.length;
- const k=[['Best GW',esc(best.pts),'GW'+best.gw],['Lowest GW',esc(worst.pts),'GW'+worst.gw],['Average per GW',avgPts.toFixed(1).replace('.',','),'points'],['Bench points',nf(g.reduce((a,x)=>a+(x.bench||0),0)),'season total']];
+ const k=[['Best GW',esc(best.pts),'GW'+best.gw],['Lowest GW',esc(worst.pts),'GW'+worst.gw],['Average per GW',avgPts.toFixed(1).replace('.',','),'points'],['Bench Points',nf(g.reduce((a,x)=>a+(x.bench||0),0)),'season total']];
  $('kpis').innerHTML=k.map(([a,b,c])=>`<div class="kc"><p>${a}</p><div class="v">${b}</div><div class="d">${c}</div></div>`).join('');
 };
 
@@ -503,7 +538,7 @@ const stats=()=>{const el=$('cStat');if(mode!=='pts'||!D){el.hidden=true;return}
 const legend=()=>{stats();$('cLeg').innerHTML=mode==='pts'?'<span><span class="sw"></span>Best GW</span><span><span class="sw br"></span>Above FPL average</span><span><span class="sw g"></span>Below FPL average</span><span><span class="sw d"></span>Average of all FPL managers</span><span>TC, BB, FH, WC: chips played</span>':'<span><span class="sw br"></span>Overall rank, higher is better (log scale)</span>'};
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
  mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
- $('cH').textContent=mode==='pts'?'Gameweek points vs FPL average':'Overall rank per gameweek';legend();drawChart();
+ $('cH').textContent=mode==='pts'?'Gameweek Points vs FPL Average':'Overall Rank per Gameweek';legend();drawChart();
 }));
 
 const MK=`<svg class="mk" viewBox="0 0 400 330" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><pattern id="stp" width="400" height="66" patternUnits="userSpaceOnUse"><rect width="400" height="33" fill="#34944b"/><rect y="33" width="400" height="33" fill="#2d8643"/></pattern></defs><rect x="-200" y="-40" width="800" height="420" fill="url(#stp)"/><g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2"><rect x="10" y="12" width="380" height="300"/><rect x="167" y="3" width="66" height="9"/><rect x="87" y="12" width="226" height="92"/><rect x="149" y="12" width="102" height="31"/><path d="M160 104A51 51 0 0 0 240 104"/><path d="M10 312H390"/><path d="M149 312A51 51 0 0 1 251 312"/></g><g fill="rgba(255,255,255,.75)"><circle cx="200" cy="74" r="2.5"/><circle cx="200" cy="312" r="3"/></g></svg>`;
@@ -522,8 +557,8 @@ const squad=d=>{
  const cap=s.players.find(p=>p.cap),vc=s.players.find(p=>p.vc),gp=(d.gws.find(x=>x.gw===s.gw)||{}).pts;
  const form=[2,3,4].map(t=>xi.filter(p=>p.pos===t).length).join('-');
  const gr=d.gws.find(x=>x.gw===s.gw)||{};
- const info=[['Captain',cap?esc(cap.name):'–'],['Vice-captain',vc?esc(vc.name):'–'],['Formation',form],played?['Bench points',gr.bench??'–']:['Chip',s.chip?esc(CHN[s.chip]||s.chip):'None']];
- const top=!played?`<div class="ptop num"><div><p>Captain</p><b>${cap?esc(cap.name):'–'}</b></div><div class="fp"><p>Points</p><b>0</b></div><div><p>Formation</p><b>${form}</b></div></div>`:`<div class="ptop num"><div><p>Average</p><b>${esc(gr.avg??'–')}</b></div><div class="fp"><p>${gr.done===false?'Live Points':'Final Points'}</p><b>${esc(gp??'–')}</b></div><div><p>Overall rank</p><b>${gr.rank?nf(gr.rank):'–'}</b></div></div>`;
+ const info=[['Captain',cap?esc(cap.name):'–'],['Vice-Captain',vc?esc(vc.name):'–'],['Formation',form],played?['Bench Points',gr.bench??'–']:['Chip',s.chip?esc(CHN[s.chip]||s.chip):'None']];
+ const top=!played?`<div class="ptop num"><div><p>Captain</p><b>${cap?esc(cap.name):'–'}</b></div><div class="fp"><p>Points</p><b>0</b></div><div><p>Formation</p><b>${form}</b></div></div>`:`<div class="ptop num"><div><p>Average</p><b>${esc(gr.avg??'–')}</b></div><div class="fp"><p>${gr.done===false?'Live Points':'Final Points'}</p><b>${esc(gp??'–')}</b></div><div><p>Overall Rank</p><b>${gr.rank?nf(gr.rank):'–'}</b></div></div>`;
  el.innerHTML=`<div class="sq"><div class="pc">${top}<div class="pitch" role="img" aria-label="Susunan pemain GW${esc(s.gw)}, formasi ${form}">${MK}${rows.map(r=>`<div class="prw">${r.map(p=>tok(p)).join('')}</div>`).join('')}</div><div class="bench"><h4>Substitutes</h4><div class="prw">${(()=>{let n=0;return bn.map(p=>tok(p,p.pos===1?'GKP':(++n)+'. '+PS[p.pos]))})().join('')}</div></div></div><div class="side num">${info.map(([a,b])=>`<div class="kc"><p>${a}</p><div class="v">${b}</div></div>`).join('')}</div></div>`;
 };
 
@@ -531,7 +566,7 @@ fetch('/data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.st
  if(!d.gws||!d.gws.length)throw 0;D=d;
  hero(d);kpis(d);moments(d);squad(d);legend();$('chartP').hidden=false;drawChart();
 }).catch(()=>{
- $('hb').textContent='Data belum tersedia';
+ $('hb').innerHTML='<span class="hph">Data belum tersedia</span>';
  $('kpis').innerHTML='<div class="empty">Data musim ini belum tersedia. Lihat angka lengkap di <a href="https://fantasy.premierleague.com/entry/517434/history">profil FPL</a>.</div>';
  $('sq').innerHTML='<div class="empty">Skuad belum tersedia.</div>';
 });
