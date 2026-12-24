@@ -173,12 +173,6 @@ h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
 .ptag.l{left:12px}
 .ptag.r{right:12px}
 .side .kc .v{font-size:clamp(17px,2.2vw,22px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.fc .ic{width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);display:grid;place-items:center;margin-bottom:16px}
-.fc .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fc h3{font-size:18px;margin-bottom:8px}
-.fc p{margin:0;color:var(--mute);font-size:15px}
 .xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:center;margin-top:clamp(28px,4vw,44px);background:var(--alt);border-radius:22px;padding:clamp(22px,4vw,40px)}
 .xp h3{font-size:clamp(22px,2.6vw,28px)}
 .xp p{color:var(--mute);margin:10px 0 20px}
@@ -230,7 +224,7 @@ footer .logo{color:#fff}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-weight:600;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:calc(100vw - 32px);overflow-wrap:anywhere}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:1020px){.nav,.nb .cta{display:none}.mb{display:grid}.nb.open .nav{display:flex;flex-direction:column;position:absolute;top:68px;left:12px;right:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--sh)}.nb.open .nav a{padding:14px;opacity:1}.nb.open .nav a:hover,.nb.open .nav a.on{background:var(--hov)}.nb.open .nav .mcta{display:flex;justify-content:center;margin-top:6px;background:#000;color:#fff;font-weight:700}.nb.open .nav .mcta:hover{background:#1c1c1c}}
-@media(max-width:900px){.hgrid,.wb,.sq,.fgrid,.com,.xp{grid-template-columns:minmax(0,1fr)}.tiles{border-right:0;border-bottom:1px solid var(--line)}.mom,.feat{grid-template-columns:minmax(0,1fr)}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+@media(max-width:900px){.hgrid,.wb,.sq,.fgrid,.com,.xp{grid-template-columns:minmax(0,1fr)}.tiles{border-right:0;border-bottom:1px solid var(--line)}.mom{grid-template-columns:minmax(0,1fr)}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
 @media(max-width:600px){.side{grid-template-columns:repeat(2,minmax(0,1fr))}.ptag{top:8px;font-size:11px;padding:3px 8px}.ptag.l{left:8px}.ptag.r{right:8px}.fig{height:250px}.pitch{min-height:470px;padding:24px 2px 20px}.pl .nm,.pl .pp{font-size:11px;padding-inline:2px}.ptop{padding:12px 10px}.ptop b{font-size:18px}.ptop .fp{padding:8px 14px}.ptop .fp b{font-size:32px}.mv{height:150px}.hero{background:linear-gradient(to bottom,var(--navy) calc(100% - 110px),var(--bg) calc(100% - 110px))}.tile{padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grow .b{animation:none}.toast,.tip,.btn,.nb{transition:none}.btn:hover{transform:none}}
 </style>
@@ -243,11 +237,10 @@ footer .logo{color:#fff}
   <nav class="nav" id="nav" aria-label="Navigasi utama">
    <a href="#performa">Performa</a>
    <a href="#skuad">Skuad</a>
-   <a href="#metode">Metode</a>
    <a href="#momen">Momen</a>
    <a href="#komunitas">Komunitas</a>
    <a href="#faq">Tanya jawab</a>
-   <a class="mcta" href="https://x.com/FPLKhalfani">Ikuti @FPLKhalfani di X</a>
+   <a class="mcta" href="https://x.com/FPLKhalfani">Ikuti di X</a>
   </nav>
   <a class="btn x sm cta" href="https://x.com/FPLKhalfani"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>Ikuti di X</a>
   <button class="mb" id="mb" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
@@ -264,7 +257,7 @@ footer .logo{color:#fff}
     <p class="lead">Manajer Fantasy Premier League asal Bogor yang mengambil setiap keputusan berdasarkan data. Di halaman ini saya merangkum performa musim ini, momen paling berkesan, dan analisis yang saya bagikan di X.</p>
     <div class="ctas">
      <a class="btn red" href="#performa">Lihat performa musim ini</a>
-     <a class="btn ghost" href="https://x.com/FPLKhalfani">Ikuti @FPLKhalfani</a>
+     <a class="btn x" href="https://x.com/FPLKhalfani"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>Ikuti di X</a>
     </div>
    </div>
   </div>
@@ -314,33 +307,22 @@ footer .logo{color:#fff}
  </div>
 </section>
 
-<section class="sec" id="metode">
+<section class="sec" id="momen">
  <div class="wrap">
-  <div class="sh"><div><h2>Metode di balik setiap keputusan</h2><p class="sub">Setiap transfer dan pilihan kapten berangkat dari data resmi FPL, lalu dibagikan sebagai konten di X.</p></div></div>
-  <div class="feat">
-   <article class="fc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Data resmi FPL</h3><p>Semua angka diambil dari data resmi Fantasy Premier League, lalu diolah menjadi tabel, grafik, dan infografik.</p></article>
-   <article class="fc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Fixture swing 5 GW</h3><p>Rata-rata tingkat kesulitan lima laga ke depan per tim, termasuk deteksi blank dan double gameweek.</p></article>
-   <article class="fc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>Harga dan transfer harian</h3><p>Kenaikan dan penurunan harga setiap malam, tren transfer, serta pemain dengan poin per £1 juta terbaik.</p></article>
-  </div>
+  <div class="sh"><div><h2>Momen yang dikenang</h2><p class="sub">Keputusan dan pemain yang menentukan musim ini.</p></div></div>
+  <div class="mom" id="mom"></div>
   <div class="xp" id="konten">
    <div>
     <h3>Konten terbaru di X</h3>
-    <p>Recap gameweek, fixture swing, tren transfer, dan pilihan kapten menjelang deadline.</p>
-    <a class="btn red" href="https://x.com/FPLKhalfani">Ikuti @FPLKhalfani</a>
+    <p>Momen terbaru yang saya bagikan di X, mulai dari recap gameweek, pilihan kapten menjelang deadline, sampai cerita di balik setiap transfer.</p>
+    <a class="btn x" href="https://x.com/FPLKhalfani"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>Ikuti di X</a>
    </div>
    <div class="posts" id="posts"></div>
   </div>
  </div>
 </section>
 
-<section class="sec alt" id="momen">
- <div class="wrap">
-  <div class="sh"><div><h2>Momen yang dikenang</h2><p class="sub">Keputusan dan pemain yang menentukan musim ini.</p></div></div>
-  <div class="mom" id="mom"></div>
- </div>
-</section>
-
-<section class="sec" id="komunitas">
+<section class="sec alt" id="komunitas">
  <div class="wrap">
   <div class="com">
    <h2>Bersaing di mini league Kota Bogor</h2>
@@ -352,7 +334,7 @@ footer .logo{color:#fff}
  </div>
 </section>
 
-<section class="sec alt" id="faq">
+<section class="sec" id="faq">
  <div class="wrap fgrid">
   <div><h2>Tanya jawab</h2><p class="sub">Hal yang paling sering ditanyakan tentang halaman ini dan konten @FPLKhalfani.</p></div>
   <div class="faq">
@@ -368,7 +350,7 @@ footer .logo{color:#fff}
   <h2>Ikuti perjalanan musim 2026/27</h2>
   <p>Target musim ini: finis lebih tinggi dari Top 6%. Update angka, kapten, dan analisis setiap gameweek.</p>
   <div class="ctas">
-   <a class="btn red" href="https://x.com/FPLKhalfani">Ikuti @FPLKhalfani</a>
+   <a class="btn x" href="https://x.com/FPLKhalfani"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>Ikuti di X</a>
    <button class="btn ghost" type="button" data-share>Bagikan halaman ini</button>
   </div>
  </div>
@@ -388,7 +370,7 @@ footer .logo{color:#fff}
    </div>
    <div>
     <h4>Jelajahi</h4>
-    <ul><li><a href="#performa">Performa</a></li><li><a href="#skuad">Skuad</a></li><li><a href="#metode">Metode</a></li><li><a href="#momen">Momen</a></li><li><a href="#komunitas">Komunitas</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
+    <ul><li><a href="#performa">Performa</a></li><li><a href="#skuad">Skuad</a></li><li><a href="#momen">Momen</a></li><li><a href="#komunitas">Komunitas</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
    </div>
    <div>
     <h4>Terhubung</h4>
