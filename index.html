@@ -547,7 +547,7 @@ fetch('/data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.st
  $('sq').innerHTML='<div class="empty">Skuad belum tersedia.</div>';
 });
 
-const POSTS=['2131738403171656070'];
+const POSTS=['2135240980811178004'];
 const root=document.documentElement,dark=root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
 $('posts').innerHTML=POSTS.map(id=>`<blockquote class="twitter-tweet" data-dnt="true" data-theme="${dark?'dark':'light'}" data-lang="id"><a class="pf" href="https://twitter.com/FPLKhalfani/status/${id}">Lihat post terbaru @FPLKhalfani di X <span aria-hidden="true">→</span></a></blockquote>`).join('');
 const xw=document.createElement('script');xw.src='https://platform.twitter.com/widgets.js';xw.async=true;document.body.appendChild(xw);
