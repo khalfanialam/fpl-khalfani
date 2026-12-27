@@ -67,6 +67,7 @@ if (cur) {
   cur.pts = entry.summary_event_points ?? cur.pts;
   cur.total = entry.summary_overall_points ?? cur.total;
   cur.rank = entry.summary_overall_rank ?? cur.rank;
+  if (squad && squad.gw === gw && !squad.manual) cur.bench = squad.players.filter(p => p.bench).reduce((t, p) => t + (p.pts || 0), 0);
 }
 
 const data = {
