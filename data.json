@@ -4,7 +4,7 @@
  "overallRank": 217644,
  "gwPoints": 28,
  "currentEvent": 17,
- "totalPlayers": 11488489,
+ "totalPlayers": 11488554,
  "gws": [
   {
    "gw": 1,
@@ -172,7 +172,7 @@
    "total": 1096,
    "rank": 217644,
    "hit": 0,
-   "bench": 11,
+   "bench": 29,
    "avg": 42,
    "done": false
   }
@@ -388,5 +388,5 @@
    }
   ]
  },
- "updated": "2026-12-27T15:30:07.849Z"
+ "updated": "2026-12-27T15:31:03.155Z"
 }
