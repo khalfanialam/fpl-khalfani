@@ -1,10 +1,10 @@
 {
  "team": "Digigit dan diCUNHA",
- "overallPoints": 1096,
- "overallRank": 217644,
- "gwPoints": 28,
- "currentEvent": 17,
- "totalPlayers": 11488554,
+ "overallPoints": 1203,
+ "overallRank": 69006,
+ "gwPoints": 77,
+ "currentEvent": 18,
+ "totalPlayers": 11510955,
  "gws": [
   {
    "gw": 1,
@@ -168,12 +168,22 @@
   },
   {
    "gw": 17,
-   "pts": 28,
-   "total": 1096,
-   "rank": 217644,
+   "pts": 58,
+   "total": 1126,
+   "rank": 73326,
    "hit": 0,
    "bench": 29,
-   "avg": 42,
+   "avg": 60,
+   "done": true
+  },
+  {
+   "gw": 18,
+   "pts": 77,
+   "total": 1203,
+   "rank": 69006,
+   "hit": 0,
+   "bench": 10,
+   "avg": 54,
    "done": false
   }
  ],
@@ -203,8 +213,8 @@
   }
  ],
  "squad": {
-  "gw": 17,
-  "chip": "wildcard",
+  "gw": 18,
+  "chip": null,
   "players": [
    {
     "name": "Verbruggen",
@@ -215,8 +225,8 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 7,
-    "fix": "FUL (A)"
+    "pts": 2,
+    "fix": "TOT (A)"
    },
    {
     "name": "Silva",
@@ -227,32 +237,32 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 2,
-    "fix": "TOT (A)"
+    "pts": 9,
+    "fix": "CRY (A)"
    },
    {
-    "name": "Vuskovic",
-    "team": "BHA",
+    "name": "Muharemović",
+    "team": "LEE",
     "pos": 2,
     "slot": 3,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 8,
-    "fix": "FUL (A)"
+    "pts": 6,
+    "fix": "HUL (A)"
    },
    {
-    "name": "Muharemović",
-    "team": "LEE",
+    "name": "Hall",
+    "team": "NEW",
     "pos": 2,
     "slot": 4,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 1,
-    "fix": "AVL (A)"
+    "pts": 3,
+    "fix": "NFO (H)"
    },
    {
     "name": "B.Fernandes",
@@ -263,8 +273,8 @@
     "mult": 2,
     "cap": true,
     "vc": false,
-    "pts": 0,
-    "fix": "NFO (H)"
+    "pts": 10,
+    "fix": "SUN (H)"
    },
    {
     "name": "Palmer",
@@ -275,8 +285,8 @@
     "mult": 1,
     "cap": false,
     "vc": true,
-    "pts": 6,
-    "fix": "COV (A)"
+    "pts": 3,
+    "fix": "IPS (A)"
    },
    {
     "name": "Ødegaard",
@@ -287,8 +297,8 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 0,
-    "fix": "CRY (A)"
+    "pts": 4,
+    "fix": "FUL (A)"
    },
    {
     "name": "Mbeumo",
@@ -299,20 +309,20 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 0,
-    "fix": "NFO (H)"
+    "pts": 5,
+    "fix": "SUN (H)"
    },
    {
-    "name": "Gomez",
-    "team": "BHA",
-    "pos": 3,
+    "name": "João Pedro",
+    "team": "CHE",
+    "pos": 4,
     "slot": 9,
     "bench": false,
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 2,
-    "fix": "FUL (A)"
+    "pts": 5,
+    "fix": "IPS (A)"
    },
    {
     "name": "Thiago",
@@ -323,8 +333,8 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 2,
-    "fix": "IPS (A)"
+    "pts": 15,
+    "fix": "COV (A)"
    },
    {
     "name": "Havertz",
@@ -335,8 +345,8 @@
     "mult": 1,
     "cap": false,
     "vc": false,
-    "pts": 0,
-    "fix": "CRY (A)"
+    "pts": 5,
+    "fix": "FUL (A)"
    },
    {
     "name": "Kinsky",
@@ -347,32 +357,32 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 10,
-    "fix": "BOU (H)"
+    "pts": 3,
+    "fix": "BHA (H)"
    },
    {
-    "name": "João Pedro",
-    "team": "CHE",
-    "pos": 4,
+    "name": "Gomez",
+    "team": "BHA",
+    "pos": 3,
     "slot": 13,
     "bench": true,
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 17,
-    "fix": "COV (A)"
+    "pts": 3,
+    "fix": "TOT (A)"
    },
    {
-    "name": "Hall",
-    "team": "NEW",
+    "name": "Vuskovic",
+    "team": "BHA",
     "pos": 2,
     "slot": 14,
     "bench": true,
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 1,
-    "fix": "MCI (H)"
+    "pts": 4,
+    "fix": "TOT (A)"
    },
    {
     "name": "Mendy",
@@ -383,10 +393,10 @@
     "mult": 0,
     "cap": false,
     "vc": false,
-    "pts": 1,
-    "fix": "LIV (H)"
+    "pts": 0,
+    "fix": "LEE (H)"
    }
   ]
  },
- "updated": "2026-12-27T15:31:03.155Z"
+ "updated": "2026-12-30T23:53:35.827Z"
 }
