@@ -1,10 +1,10 @@
 {
  "team": "Digigit dan diCUNHA",
- "overallPoints": 1203,
- "overallRank": 69006,
- "gwPoints": 77,
+ "overallPoints": 1199,
+ "overallRank": 77067,
+ "gwPoints": 73,
  "currentEvent": 18,
- "totalPlayers": 11510955,
+ "totalPlayers": 11512132,
  "gws": [
   {
    "gw": 1,
@@ -178,9 +178,9 @@
   },
   {
    "gw": 18,
-   "pts": 77,
-   "total": 1203,
-   "rank": 69006,
+   "pts": 73,
+   "total": 1199,
+   "rank": 77067,
    "hit": 0,
    "bench": 10,
    "avg": 54,
@@ -273,7 +273,7 @@
     "mult": 2,
     "cap": true,
     "vc": false,
-    "pts": 10,
+    "pts": 8,
     "fix": "SUN (H)"
    },
    {
@@ -398,5 +398,5 @@
    }
   ]
  },
- "updated": "2026-12-30T23:53:35.827Z"
+ "updated": "2026-12-31T06:01:35.658Z"
 }
